@@ -1,0 +1,158 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSuperAdmin() {
+      return request.auth != null && request.auth.uid == 'o8YPI4OPXnYeGJTOy8Hb5WS0UAf2';
+    }
+    function isAdmin() {
+      return request.auth != null && request.auth.uid in [
+        'o8YPI4OPXnYeGJTOy8Hb5WS0UAf2',
+        'J3I1L6KUnAhBp32Q6BwgcVr8TWE2',
+        'pXmc7YwSJcPNLctxISl2VeCbb8f2',
+        'B9IsQpfuNvWmWoFLgHMYkQkaMzE2'
+      ];
+    }
+    function publicKind(k) {
+      return k in ['logo','players','games','stats','stories','storyPhoto','league','totals'];
+    }
+    match /publicData/{id} {
+      allow read: if isAdmin() || publicKind(resource.data.kind);
+      allow create, update: if isAdmin() && publicKind(request.resource.data.kind) && !id.matches('^attendance_.*$');
+      allow delete: if isAdmin() && (publicKind(resource.data.kind) ||
+        (isSuperAdmin() && resource.data.kind == 'attendance'));
+    }
+    match /adminAudit/{id} {
+      allow read: if isSuperAdmin();
+      allow create: if isAdmin() &&
+        request.resource.data.keys().hasOnly(['uid','name','at','action','target']) &&
+        request.resource.data.uid == request.auth.uid &&
+        request.resource.data.at == request.time &&
+        request.resource.data.action in ['新增','修改','刪除'] &&
+        request.resource.data.target is string &&
+        ((isSuperAdmin() && request.resource.data.name == '楊昆翰') ||
+        (request.auth.uid == 'J3I1L6KUnAhBp32Q6BwgcVr8TWE2' && request.resource.data.name == '黃俊瑋') ||
+        (request.auth.uid == 'pXmc7YwSJcPNLctxISl2VeCbb8f2' && request.resource.data.name == '黃翊軒') ||
+        (request.auth.uid == 'B9IsQpfuNvWmWoFLgHMYkQkaMzE2' && request.resource.data.name == '崇光'));
+      allow update, delete: if false;
+    }
+    match /siteMetrics/visits {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['count']) && request.resource.data.count == 1;
+      allow update: if request.resource.data.keys().hasOnly(['count']) && request.resource.data.count == resource.data.count + 1;
+      allow delete: if false;
+    }
+    function tmRegToken(code) {
+      return code.matches('^[0-9a-f]{32}$') &&
+        get(/databases/$(database)/documents/tmRegTokens/$(code)).data.enabled == true;
+    }
+    function tmRegOpen(day) {
+      return get(/databases/$(database)/documents/tmRegDays/$(day)).data.open == true &&
+        request.time < get(/databases/$(database)/documents/tmRegDays/$(day)).data.closesAt;
+    }
+    match /tmRegTokens/{code} {
+      allow get: if isAdmin() || (code.matches('^[0-9a-f]{32}$') && resource.data.enabled == true);
+      allow list, create, update, delete: if isAdmin();
+    }
+    match /tmRegDays/{day} {
+      allow get, list: if true;
+      allow create, update, delete: if isAdmin();
+      match /plans/{gameId} {
+        allow read, write: if isAdmin();
+      }
+      match /responses/{code} {
+        allow get: if isAdmin() || tmRegToken(code);
+        allow list, delete: if isAdmin();
+        allow create, update: if tmRegToken(code) && tmRegOpen(day) &&
+          request.resource.data.keys().hasOnly(['pid','a','b','pos','reserve','updatedAt']) &&
+          request.resource.data.pid == get(/databases/$(database)/documents/tmRegTokens/$(code)).data.pid &&
+          request.resource.data.a in ['yes','no','maybe'] &&
+          request.resource.data.b in ['yes','no','maybe'] &&
+          request.resource.data.pos in ['', 'P','C','1B','2B','3B','SS','FH','LF','LCF','RCF','RF','EP'] &&
+          request.resource.data.reserve is bool &&
+          request.resource.data.updatedAt == request.time;
+      }
+    }
+
+// V4.12.0 球隊經費管理
+    match /teamFinance/{id} {
+      function validFinance() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['date','type','item','amount','note','createdAt','createdBy','updatedAt','updatedBy']) &&
+          d.keys().hasAll(['date','type','item','amount','note','createdAt','createdBy','updatedAt','updatedBy']) &&
+          d.date is string && d.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+          d.type in ['income','expense'] &&
+          d.item is string && d.item.size() > 0 && d.item.size() <= 100 &&
+          d.amount is int && d.amount > 0 && d.amount <= 1000000000 &&
+          d.note is string && d.note.size() <= 500 &&
+          d.updatedBy == request.auth.uid && d.updatedAt == request.time;
+      }
+      allow read: if isAdmin();
+      allow create: if isAdmin() && validFinance() &&
+        request.resource.data.createdBy == request.auth.uid &&
+        request.resource.data.createdAt == request.time;
+      allow update: if isAdmin() && validFinance() &&
+        request.resource.data.createdBy == resource.data.createdBy &&
+        request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isSuperAdmin();
+    }
+    // V4.13.0 出勤專屬資料
+    match /teamAttendance/{id} {
+      allow read: if isAdmin();
+      allow create, update: if isAdmin() &&
+        request.resource.data.keys().hasOnly(['kind','value']) &&
+        request.resource.data.kind == 'attendance' &&
+        request.resource.data.value is map &&
+        request.resource.data.value.id is string &&
+        request.resource.data.value.id.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+        id == 'attendance_' + request.resource.data.value.id &&
+        request.resource.data.value.rows is list;
+      allow delete: if isSuperAdmin();
+    }
+    // V4.13.0 年度球員繳費對帳
+    match /teamDues/{id} {
+      function validDues() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['year','pid','expected','paid','note','updatedAt','updatedBy']) &&
+          d.keys().hasAll(['year','pid','expected','paid','note','updatedAt','updatedBy']) &&
+          d.year is string && d.year.matches('^[0-9]{4}$') &&
+          d.pid is string && d.pid.size() > 0 && d.pid.size() <= 100 &&
+          id == d.year + '_' + d.pid &&
+          d.expected is int && d.expected >= 0 && d.expected <= 1000000000 &&
+          d.paid is int && d.paid >= 0 && d.paid <= 1000000000 &&
+          d.note is string && d.note.size() <= 500 &&
+          d.updatedBy == request.auth.uid && d.updatedAt == request.time;
+      }
+      allow read: if isAdmin();
+      allow create, update: if isAdmin() && validDues();
+      allow delete: if isSuperAdmin();
+    }
+    // V4.14.0 憑證管理設定（僅最高管理員可設定）
+    match /teamFinanceSettings/drive {
+      allow read: if isAdmin();
+      allow create, update: if isSuperAdmin() &&
+        request.resource.data.keys().hasOnly(['uploadUrl','updatedAt']) &&
+        request.resource.data.uploadUrl is string &&
+        request.resource.data.uploadUrl.matches('^https://script[.]google[.]com/macros/s/[A-Za-z0-9_-]+/exec) &&
+        request.resource.data.updatedAt == request.time;
+      allow delete: if isSuperAdmin();
+    }
+    // V4.14.0 經費附件（只有檔案索引，不存放憑證內容）
+    match /teamFinanceAttachments/{id} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() &&
+        request.resource.data.keys().hasOnly(['financeId','fileId','name','mime','size','createdBy','createdAt']) &&
+        request.resource.data.keys().hasAll(['financeId','fileId','name','mime','size','createdBy','createdAt']) &&
+        request.resource.data.financeId is string &&
+        request.resource.data.financeId.matches('^[A-Za-z0-9_-]{1,100}) &&
+        exists(/databases/$(database)/documents/teamFinance/$(request.resource.data.financeId)) &&
+        request.resource.data.fileId is string && request.resource.data.fileId.matches('^[A-Za-z0-9_-]{1,200}) &&
+        request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 250 &&
+        request.resource.data.mime in ['image/jpeg','image/png','application/pdf'] &&
+        request.resource.data.size is int && request.resource.data.size > 0 && request.resource.data.size <= 5242880 &&
+        request.resource.data.createdBy == request.auth.uid &&
+        request.resource.data.createdAt == request.time;
+      allow update: if false;
+      allow delete: if isSuperAdmin();
+    }
+  }
+}
