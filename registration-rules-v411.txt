@@ -1,0 +1,35 @@
+// V4.11.0 報名功能：貼入現有 match /databases/{database}/documents { ... } 內
+    function tmRegAdmin() {
+      return request.auth != null && request.auth.uid in ['o8YPI4OPXnYeGJTOy8Hb5WS0UAf2', 'B9IsQpfuNvWmWoFLgHMYkQkaMzE2', 'J3I1L6KUnAhBp32Q6BwgcVr8TWE2', 'pXmc7YwSJcPNLctxISl2VeCbb8f2'];
+    }
+    function tmRegToken(code) {
+      return code.matches('^[0-9a-f]{32}$') &&
+        get(/databases/$(database)/documents/tmRegTokens/$(code)).data.enabled == true;
+    }
+    function tmRegOpen(day) {
+      return get(/databases/$(database)/documents/tmRegDays/$(day)).data.open == true &&
+        request.time < get(/databases/$(database)/documents/tmRegDays/$(day)).data.closesAt;
+    }
+    match /tmRegTokens/{code} {
+      allow get: if tmRegAdmin() || (code.matches('^[0-9a-f]{32}$') && resource.data.enabled == true);
+      allow list, create, update, delete: if tmRegAdmin();
+    }
+    match /tmRegDays/{day} {
+      allow get, list: if true;
+      allow create, update, delete: if tmRegAdmin();
+      match /plans/{gameId} {
+        allow read, write: if tmRegAdmin();
+      }
+      match /responses/{code} {
+        allow get: if tmRegAdmin() || tmRegToken(code);
+        allow list, delete: if tmRegAdmin();
+        allow create, update: if tmRegToken(code) && tmRegOpen(day) &&
+          request.resource.data.keys().hasOnly(['pid','a','b','pos','reserve','updatedAt']) &&
+          request.resource.data.pid == get(/databases/$(database)/documents/tmRegTokens/$(code)).data.pid &&
+          request.resource.data.a in ['yes','no','maybe'] &&
+          request.resource.data.b in ['yes','no','maybe'] &&
+          request.resource.data.pos in ['', 'P','C','1B','2B','3B','SS','FH','LF','LCF','RCF','RF','EP'] &&
+          request.resource.data.reserve is bool &&
+          request.resource.data.updatedAt == request.time;
+      }
+    }
