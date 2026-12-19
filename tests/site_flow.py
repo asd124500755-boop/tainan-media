@@ -39,6 +39,75 @@ ADMIN = """() => {
 }"""
 
 
+def check_schedule(p):
+    run = p.evaluate
+    run(FIXTURE)
+    # The league entry has reversed teams, no time and a doubleheader index.
+    run("""tmToday=()=> '2026-12-19';
+        D.games[1].us=2;D.games[1].them=17;
+        D.games[1].replayIds=['abcdefghijk'];
+        D.league=[{id:'existing',slot:2,season,date:'2026-12-14',a:'效果',b:'世茂',x:2,y:1}];
+        window.beforeSchedule=JSON.stringify(D);go('賽程')""")
+    assert p.locator('.tmCalItem').count() == 12
+    assert '01/04' in p.locator('.tmCalNext').inner_text()
+    assert p.locator('.tmCalRest').inner_text().split()[1:] == ['12/21','01/11','02/15','03/15']
+    assert '媒體聯隊2:17效果' in ''.join(p.locator('.tmCalDuel').nth(1).inner_text().split())
+    p.locator('.tmCalNext').click()
+    assert run("document.activeElement.id==='tmCalDay-2027-01-04'")
+    p.locator('#tmAllGames').click()
+    assert p.url.endswith('?view=league-schedule')
+    assert p.locator('.tmCalItem').count() == 30 and p.locator('.tmCalDay').count() == 10
+    assert not p.get_by_text('編輯比分', exact=True).count()
+    assert '輪空' in p.locator('.tmCalNext').inner_text()
+    assert p.locator('.tmCalItem.our .tmCalAction').count() == 1
+    assert run("tmLgData().matches.length===3 && JSON.stringify(D)===beforeSchedule")
+    assert run("tmScheduleRows().slice(0,3).map(m=>[m.x,m.y])") == [[4,10],[1,2],[17,2]]
+    draw = run("""() => [...document.querySelectorAll('.tmCalDay')].map(day=>{
+        const id=t=>['','聖晟','阿姆姆','媒體聯隊','世茂','效果'].indexOf(t);
+        const games=[...day.querySelectorAll('.tmCalDuel')].map(d=>[...d.querySelectorAll('span')].map(s=>id(s.textContent)).join(''));
+        const byes=day.querySelector('.tmCalBar span').textContent.slice(2).trim().split('、').map(id).join('');
+        return [day.querySelector('time').dateTime,...games,byes].join(' ')
+    })""")
+    assert draw == [
+        '2026-12-14 34 45 53 12', '2026-12-21 12 25 51 34', '2027-01-04 23 34 42 15',
+        '2027-01-11 14 45 51 23', '2027-01-25 12 23 31 45', '2027-02-15 24 45 52 13',
+        '2027-02-22 13 34 41 25', '2027-03-08 23 35 52 14', '2027-03-15 12 24 41 35',
+        '2027-03-29 13 35 51 24'
+    ]
+    assert p.locator('.tmCalTime strong').all_text_contents() == ['19:10','20:00','20:50']*10
+    assert run('document.documentElement.scrollWidth<=innerWidth')
+    for team in run('teams'):
+        p.locator('#tmCalTeam').select_option(team)
+        assert p.locator('.tmCalItem').count() == 12 and p.locator('.tmCalDay').count() == 6
+    p.locator('#tmCalMonth').select_option('2026-12')
+    assert p.locator('.tmCalItem').count() == 4
+    p.locator('.tmCalItem.our button.tmCalMatch').first.click()
+    p.get_by_text('返回賽程', exact=True).click()
+    assert p.locator('#tmCalTeam').input_value() == '效果'
+    assert p.locator('#tmCalMonth').input_value() == '2026-12'
+    assert '聖晟、阿姆姆' in p.locator('.tmCalBar').first.inner_text()
+    p.locator('#tmOurGames').click()
+    assert p.url.endswith('?view=schedule') and p.locator('.tmCalItem').count() == 12
+    run(ADMIN)
+    p.locator('#tmAllGames').click()
+    p.get_by_text('編輯比分', exact=True).click()
+    assert run("tmLgDraft.original.id==='existing'&&tmLgDraft.values.x===2")
+    p.get_by_text('返回賽程', exact=True).click()
+    assert not p.get_by_text('登錄比分', exact=True).count()
+    run("tmToday=()=> '2026-12-22';render()")
+    p.get_by_text('登錄比分', exact=True).first.click()
+    assert run("['a','b','date','time','slot'].map(k=>$('tmLeagueEntry').elements[k].value)") == [
+        '聖晟','阿姆姆','2026-12-21','19:10','1']
+    p.locator('#tmLeagueEntry [name=x]').fill('0')
+    p.locator('#tmLeagueEntry [name=y]').fill('2')
+    p.get_by_text('儲存賽果', exact=True).click()
+    p.locator('#tmAllGames').wait_for()
+    assert run("tmLgData().matches.length===4 && tmScheduleRows().length===30")
+    assert '聖晟0:2阿姆姆' in ''.join(p.locator('.tmCalDuel').nth(3).inner_text().split())
+    run("season='其他賽季';render()")
+    assert not p.locator('.tmCalItem, .tmCalRules').count()
+
+
 def exercise(p):
     run = p.evaluate
     run(FIXTURE)
@@ -135,6 +204,7 @@ if __name__ == '__main__':
                        if req.request.url=='http://localhost:8844/' else req.abort())
             page.goto('http://localhost:8844/')
             exercise(page)
+            check_schedule(page)
             assert not errors, errors
             print('PASS', width)
             page.close()
