@@ -1,4 +1,4 @@
-// TAINAN MEDIA V4.14.0 — Google Drive 憑證代理
+// TAINAN MEDIA V6.5.0 — Google Drive 憑證代理
 // 請以資料夾擁有者 Google 帳號部署此 Web App。不可將 Google 憑證寫入網站。
 const PROJECT = 'tainan-media';
 const FIREBASE_KEY = 'AIzaSyA1Mf8eScxfapYR_jAkNiY2H5HIMd2SaCs';
@@ -12,11 +12,12 @@ const ADMINS = {
 const MAX_BYTES = 5 * 1024 * 1024;
 const DOCS = 'projects/' + PROJECT + '/databases/(default)/documents';
 const REST = 'https://firestore.googleapis.com/v1/' + DOCS;
-function response_(message) {
-  const safe = String(message).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  return HtmlService.createHtmlOutput('<meta name="viewport" content="width=device-width, initial-scale=1"><title>媒體聯隊憑證</title><main style="max-width:600px;margin:40px auto;padding:20px;font:18px sans-serif"><h2>媒體聯隊｜憑證上傳</h2><p>'+safe+'</p><p>請關閉此頁，回到經費管理確認附件</p></main>');
+function response_(ok,message) {
+  return ContentService.createTextOutput(JSON.stringify({
+    service:'tm-receipt-650',project:PROJECT,ok:ok,message:message
+  })).setMimeType(ContentService.MimeType.JSON);
 }
-function doGet() { return response_('服務已部署，請從球隊官網經費管理上傳'); }
+function doGet() { return response_(true,'請在球隊經費管理上傳憑證'); }
 function request_(url, method, body, token) {
   const options = {method:method, muteHttpExceptions:true, followRedirects:false};
   if (body !== null) { options.contentType = 'application/json'; options.payload = JSON.stringify(body); }
@@ -46,35 +47,46 @@ function type_(bytes) {
   throw new Error('僅接受真正的 PDF、JPG 或 PNG 檔案');
 }
 function doPost(e) {
-  let file=null, token='', attachmentId='', committed=false, attempted=false;
+  let lock=null, file=null, token='', attachmentId='', committed=false, attempted=false;
   try {
-    if(!e||!e.parameter||e.contentLength>11000000)throw new Error('檔案過大，單檔上限 5 MB');
-    const p=e.parameter;
+    if(!e||!e.postData||e.contentLength>8000000||e.postData.contents.length>8000000)throw new Error('檔案過大，單檔上限 5 MB');
+    const p=JSON.parse(e.postData.contents);
+    if(!p||!['check','upload'].includes(p.mode))throw new Error('請從官網操作');
     token=p.authToken||'';
     const uid=signIn_(token);
+    if(p.mode==='check'){
+      if(uid!=='o8YPI4OPXnYeGJTOy8Hb5WS0UAf2')throw new Error('僅限最高管理員測試設定');
+      const root=DriveApp.getFolderById(ROOT_ID);
+      if(!root.getName()||root.isTrashed())throw new Error('無法讀取憑證資料夾');
+      return response_(true,'已讀取憑證資料夾');
+    }
     const financeId=p.financeId||'';
     attachmentId=p.attachmentId||'';
     if(!validId_(financeId)||!validId_(attachmentId))throw new Error('憑證或經費編號不正確');
+    // Retry checks and Drive creation share a lock. A repeated request reuses its ID.
+    lock=LockService.getScriptLock();
+    lock.waitLock(25000);
     const existing=request_(REST+'/teamFinanceAttachments/'+attachmentId,'get',null,token);
     if(existing.status===200) {
       const f=existing.data.fields||{};
       if(f.financeId?.stringValue!==financeId||f.createdBy?.stringValue!==uid)throw new Error('憑證編號衝突，請重新操作');
-      return response_('這筆附件已登錄，請回網站確認');
+      return response_(true,'這筆附件已登錄，請回網站確認');
     }
     if(existing.status!==404)throw new Error('附件權限尚未開通，請確認 Firebase Rules');
     const fin=request_(REST+'/teamFinance/'+financeId,'get',null,token);
     if(fin.status!==200)throw new Error('找不到經費紀錄或沒有權限');
     const fields=fin.data.fields||{},date=fields.date?.stringValue||'',kind=fields.type?.stringValue||'',item=fields.item?.stringValue||'',amount=fields.amount?.integerValue||'';
     if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!['income','expense'].includes(kind)||!item)throw new Error('經費格式不正確');
+    if(!p.entry||p.entry.date!==date||p.entry.type!==kind||p.entry.item!==item||String(p.entry.amount)!==amount)throw new Error('收支已更新，請重新核對');
     if(typeof p.fileData!=='string'||p.fileData.length>Math.ceil(MAX_BYTES/3)*4||!/^[A-Za-z0-9+/]+={0,2}$/.test(p.fileData))throw new Error('檔案內容不合法或超過 5 MB');
     const bytes=Utilities.base64Decode(p.fileData);
     if(!bytes.length||bytes.length>MAX_BYTES)throw new Error('單檔上限 5 MB');
     const [mime,ext]=type_(bytes);
     const clean=String(item).replace(/[\\/:*?"<>|\x00-\x1f]/g,'_').slice(0,70);
     const name=date.replace(/-/g,'')+'_'+clean+'_'+amount+'_'+attachmentId.slice(0,8)+'.'+ext;
-    let target;
-    const lock=LockService.getScriptLock();lock.waitLock(15000);
-    try {target=folder_(folder_(folder_(DriveApp.getFolderById(ROOT_ID),date.slice(0,4)+' 年度'),kind==='income'?'收入憑證':'支出憑證'),date.slice(5,7)+' 月');}finally{lock.releaseLock()}
+    const root=DriveApp.getFolderById(ROOT_ID);
+    if(root.isTrashed())throw new Error('無法讀取憑證資料夾');
+    const target=folder_(folder_(folder_(root,date.slice(0,4)+' 年度'),kind==='income'?'收入憑證':'支出憑證'),date.slice(5,7)+' 月');
     file=target.createFile(Utilities.newBlob(bytes,mime,name));
     const metadata={financeId:s_(financeId),fileId:s_(file.getId()),name:s_(name),mime:s_(mime),size:{integerValue:String(bytes.length)},createdBy:s_(uid)};
     attempted=true;
@@ -85,7 +97,7 @@ function doPost(e) {
     const result=request_(REST+':commit','post',{writes:writes},token);
     if(result.status!==200)throw new Error('附件資料未確認儲存，請核對雲端後再試');
     committed=true;
-    return response_('上傳及附件登錄完成：'+name);
+    return response_(true,'上傳及附件登錄完成');
   } catch(err) {
     if(file&&!committed){
       // 已送出寫入時，只有確認文件不存在才移入垃圾桶；避免刪除可能已登錄的附件。
@@ -95,7 +107,9 @@ function doPost(e) {
       } catch(_) {}
     }
     // 不在頁面、日誌或網址回傳 Firebase 憑證、原始檔案或外部錯誤內容。
-    const allowed=['請重新登入球隊管理員','未授權或登入已過期，請重新登入','檔案過大，單檔上限 5 MB','憑證或經費編號不正確','憑證編號衝突，請重新操作','附件權限尚未開通，請確認 Firebase Rules','找不到經費紀錄或沒有權限','經費格式不正確','檔案內容不合法或超過 5 MB','單檔上限 5 MB','僅接受真正的 PDF、JPG 或 PNG 檔案','附件資料未確認儲存，請核對雲端後再試'];
-    return response_(allowed.includes(err.message)?err.message:'上傳未確認完成，請確認 Apps Script 授權、資料夾及 Firebase 狀態後再試');
+    const allowed=['請從官網操作','僅限最高管理員測試設定','收支已更新，請重新核對','無法讀取憑證資料夾','請重新登入球隊管理員','未授權或登入已過期，請重新登入','檔案過大，單檔上限 5 MB','憑證或經費編號不正確','憑證編號衝突，請重新操作','附件權限尚未開通，請確認 Firebase Rules','找不到經費紀錄或沒有權限','經費格式不正確','檔案內容不合法或超過 5 MB','單檔上限 5 MB','僅接受真正的 PDF、JPG 或 PNG 檔案','附件資料未確認儲存，請核對雲端後再試'];
+    return response_(false,allowed.includes(err.message)?err.message:'上傳未確認完成，請確認 Apps Script 授權、資料夾及 Firebase 狀態後再試');
+   } finally {
+    if(lock&&lock.hasLock())lock.releaseLock();
   }
 }
