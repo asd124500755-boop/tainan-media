@@ -627,7 +627,23 @@ html[data-tm-theme="dark"] .tmLines .tmScored{background:#9f475546}
  .tmPitchHint{font-size:11px}
 }
 
+/* Search locally without fetching the roster again. */
+.tmFindPlayer>div{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.tmFindPlayer input{width:auto;min-width:0;min-height:46px;flex:1;margin:0;box-sizing:border-box;padding:10px 14px;font-size:16px;border:1px solid var(--tm-border);border-radius:10px;background:var(--tm-bg);color:var(--tm-ink)}
+.tmFindPlayer button{min-height:44px}
+.tmFindPlayer span{font-size:14px;display:inline-block;margin-right:12px;line-height:1.7}
+#tmRosterCount{font-weight:700}
+#tmRosterList [hidden],#tmClearRoster[hidden]{display:none}
+#tmRosterList .grid{grid-template-columns:repeat(auto-fill,minmax(min(148px,100%),1fr))}
+#tmRosterList .grid button.player p{overflow-wrap:anywhere}
+@media(max-width:480px){#tmRosterList .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#tmRosterList .grid .player strong{font-size:16px}}
 /* Finance receipts */
+#tmFinanceEdit fieldset{border:0;margin:0;padding:0;min-width:0}
+.tmNotice{margin:14px 0;padding:14px 16px;line-height:1.6;background:var(--tm-bg);border-left:4px solid #168363;color:var(--tm-ink);border-radius:8px;scroll-margin-top:120px;overflow-wrap:anywhere}
+.tmNotice p{margin:6px 0}
+.tmNotice.tmWarn{border-left-color:#d48d21}
+.tmLocated{outline:2px solid #168363;outline-offset:-2px}
+
 #attachmentCard,#receiptSetup,#receiptDetails{scroll-margin-top:110px;overflow-wrap:anywhere}
 .tmOpsPage .tmReceipt{background:var(--tm-bg);color:var(--tm-ink);border:1px solid var(--tm-border);border-radius:12px;padding:16px;margin:16px 0;min-width:0;overflow-wrap:anywhere}
 .trHead,.trFile,.trActions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -657,10 +673,10 @@ html[data-tm-theme="dark"] .tmLines .tmScored{background:#9f475546}
 #tmFinanceEdit .regActions :is(input,select){width:100%;margin:6px 0 0;display:block;appearance:none;box-sizing:border-box}
 @media(pointer:coarse),(max-width:700px){.tmOpsPage .trCamera{display:inline-flex}.tmOpsPage .trPick{flex:1 1 100px;min-width:0}}
 @media(max-width:600px){#tmFinanceEdit .regActions{grid-template-columns:minmax(0,1fr)}.tmOpsPage .tmReceipt{padding:12px}.tmOpsPage .trSubmit{width:100%;margin:4px 0;white-space:normal}.tmOpsPage #tmFinanceEdit :is(input,select,textarea){font-size:16px}}
-#tmFinanceEdit>label{display:block;width:100%;margin:12px 0 0}
-#tmFinanceEdit>label textarea{min-height:72px;border:1px solid var(--tm-border);padding:10px;box-sizing:border-box}
+#tmFinanceEdit fieldset>label{display:block;width:100%;margin:12px 0 0}
+#tmFinanceEdit fieldset>label textarea{min-height:72px;border:1px solid var(--tm-border);padding:10px;box-sizing:border-box}
 #tmFinanceEdit .regActions select{appearance:auto}
-</style><div class="tmMast"><header><button id="menuToggle" type="button" aria-label="展開選單" aria-controls="nav" aria-expanded="false" onclick="toggleMenu()">☰</button><button class="brand" type="button" onclick="go('首頁')" aria-label="媒體聯隊首頁"><span id="logo">TM</span><span><h1>台南媒體聯隊</h1><small>TAINAN MEDIA · SOFTBALL CLUB</small></span></button><button id="themeToggle" type="button" aria-label="切換深色模式" onclick="tmToggleTheme()">☾</button></header><div id="menuShade" onclick="toggleMenu(false)"></div><nav id="nav" aria-label="網站導覽"></nav></div><main id="main"></main><div id="bottomNav" role="navigation" aria-label="手機快速導覽"></div><footer><div style="display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:10px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>瀏覽次數：<strong id="visitCount">—</strong></div>TAINAN MEDIA © 球隊官方數據中心 · V6.5.0<div style="margin-top:12px"><button id="installApp" hidden>安裝球隊 App</button><button onclick="tmReload()">檢查新版／重新載入</button><button id="installHelp" type="button">加入手機主畫面</button></div></footer><script>let installPrompt;const installBtn=document.getElementById("installApp"),helpBtn=document.getElementById("installHelp");function installed(){return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}if(installed())helpBtn.hidden=true;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;installBtn.hidden=false});installBtn.onclick=async()=>{if(!installPrompt)return;await installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.hidden=true};helpBtn.onclick=()=>alert("iPhone：Safari → 分享 → 加入主畫面；Android：Chrome 選單 → 安裝應用程式或加入主畫面");window.addEventListener("appinstalled",()=>{installBtn.hidden=true;helpBtn.hidden=true});if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js",{updateViaCache:'none'}).then(r=>r.update()).catch(e=>console.warn("PWA",e));</script><script>
+</style><div class="tmMast"><header><button id="menuToggle" type="button" aria-label="展開選單" aria-controls="nav" aria-expanded="false" onclick="toggleMenu()">☰</button><button class="brand" type="button" onclick="go('首頁')" aria-label="媒體聯隊首頁"><span id="logo">TM</span><span><h1>台南媒體聯隊</h1><small>TAINAN MEDIA · SOFTBALL CLUB</small></span></button><button id="themeToggle" type="button" aria-label="切換深色模式" onclick="tmToggleTheme()">☾</button></header><div id="menuShade" onclick="toggleMenu(false)"></div><nav id="nav" aria-label="網站導覽"></nav></div><main id="main"></main><div id="bottomNav" role="navigation" aria-label="手機快速導覽"></div><footer><div style="display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:10px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>瀏覽次數：<strong id="visitCount">—</strong></div>TAINAN MEDIA © 球隊官方數據中心 · V6.5.1<div style="margin-top:12px"><button id="installApp" hidden>安裝球隊 App</button><button onclick="tmReload()">檢查新版／重新載入</button><button id="installHelp" type="button">加入手機主畫面</button></div></footer><script>let installPrompt;const installBtn=document.getElementById("installApp"),helpBtn=document.getElementById("installHelp");function installed(){return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}if(installed())helpBtn.hidden=true;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;installBtn.hidden=false});installBtn.onclick=async()=>{if(!installPrompt)return;await installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.hidden=true};helpBtn.onclick=()=>alert("iPhone：Safari → 分享 → 加入主畫面；Android：Chrome 選單 → 安裝應用程式或加入主畫面");window.addEventListener("appinstalled",()=>{installBtn.hidden=true;helpBtn.hidden=true});if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js",{updateViaCache:'none'}).then(r=>r.update()).catch(e=>console.warn("PWA",e));</script><script>
 const roster=`1|郭宇澤|全方位|全方位|全方位|右
 2|辛宇哲|外野|投手 P|一壘 1B|右
 7|黃俊瑋|游擊 SS|二壘 2B|捕手 C|右
@@ -713,8 +729,8 @@ function replayOpen(id,gid){let g=D.games.find(x=>x.id===gid);if(!g||!replayIds(
  document.body.appendChild(dlg);dlg.querySelector('button').addEventListener('click',()=>dlg.close());dlg.addEventListener('close',()=>dlg.remove(),{once:true});let ids=replayIds(g);if(ids.length>1){let controls=document.createElement('div');controls.className='replayDialogFoot';controls.setAttribute('aria-label','本場其他影片');for(let [i,video] of ids.entries()){let btn=document.createElement('button');btn.textContent='影片 '+(i+1);btn.disabled=video===id;btn.addEventListener('click',()=>{dlg.querySelector('iframe').src='https://www.youtube-nocookie.com/embed/'+video+'?autoplay=1&playsinline=1';dlg.querySelector('a').href=replayUrl(video);for(let b of controls.querySelectorAll('button'))b.disabled=b===btn});controls.appendChild(btn)}dlg.appendChild(controls)}dlg.showModal()
 }
 let replayEditing=false;
-function replayEdit(id){if(!admin||replayEditing)return;let g=D.games.find(x=>x.id===id);if(!g||!manualGameAllowed(g))return;$('main').innerHTML=panel('編輯賽事重播｜'+E(g.date+' vs '+g.opp),'<form onsubmit="event.preventDefault();replaySave(this)"><input type="hidden" name="gid" value="'+E(id)+'">'+replayField(g)+'<button>儲存影片</button> <button type="button" onclick="render()">取消</button></form>')}
-async function replaySave(f){if(!admin||replayEditing||!liveCanWrite())return;let d=new FormData(f),g=D.games.find(x=>x.id===d.get('gid'));if(!g||!manualGameAllowed(g))return;let ids;try{ids=replayParse(d.get('replayUrls'))}catch(e){return alert(e.message)}let next=structuredClone(g);next.replayIds=ids;let rows=livePatchRows({games:[g]},{games:[next]});if(!rows.length){alert('影片沒有變更');render();return}replayEditing=true;let btn=f.querySelector('button');if(btn)btn.disabled=true;try{if(window.cloudMode){if(!window.cloudLiveCommit)throw Error('尚未連線');await window.cloudLiveCommit({gid:g.id,label:'更新賽事重播',rows});liveApplyPatch({rows})}else{D.games=D.games.map(x=>x.id===g.id?next:x);save()}alert('賽事重播已儲存');render()}catch(e){alert('未確認儲存：'+e.message+'，請核對雲端後再試')}finally{replayEditing=false;if(btn)btn.disabled=false}}
+function replayEdit(id){if(!admin||replayEditing)return;let g=D.games.find(x=>x.id===id);if(!g||!manualGameAllowed(g))return;$('main').innerHTML=panel('編輯賽事重播｜'+E(g.date+' vs '+g.opp),'<form class="tmForm" data-kind="games" data-id="'+E(id)+'" onsubmit="event.preventDefault();replaySave(this)"><input type="hidden" name="gid" value="'+E(id)+'">'+replayField(g)+'<button>儲存影片</button> <button type="button" onclick="if(tmDiscardEdits())render()">取消</button></form>')}
+async function replaySave(f){if(!tmEditorCurrent()||!admin||replayEditing||!liveCanWrite())return;let d=new FormData(f),g=D.games.find(x=>x.id===d.get('gid'));if(!g||!manualGameAllowed(g))return;let ids;try{ids=replayParse(d.get('replayUrls'))}catch(e){return alert(e.message)}let next=structuredClone(g);next.replayIds=ids;let rows=livePatchRows({games:[g]},{games:[next]});if(!rows.length){alert('影片沒有變更');render();return}replayEditing=true;let btn=f.querySelector('button');if(btn)btn.disabled=true;try{if(window.cloudMode){if(!window.cloudLiveCommit)throw Error('尚未連線');await window.cloudLiveCommit({gid:g.id,label:'更新賽事重播',rows});liveApplyPatch({rows})}else{D.games=D.games.map(x=>x.id===g.id?next:x);save()}alert('賽事重播已儲存');render()}catch(e){alert('未確認儲存：'+e.message+'，請核對雲端後再試')}finally{replayEditing=false;if(btn)btn.disabled=false}}
 
 // Public scoreboards use the same date cutoff and game states across views.
 const tmPositionGroups=['投手','內野手','捕手','外野手','工具人'];
@@ -1086,7 +1102,15 @@ function tmWithStats(view){
   tmRenderStats=new Map();
   try{return view()}finally{tmRenderStats=previous}
 }
-function render(){tmWithStats(tmRenderView);window.tmPublicMedia?.()}
+function render(){
+ const old=$('tmPlayerQuery'),focused=old&&old===document.activeElement,pos=focused?old.selectionStart:null;
+ tmWithStats(tmRenderView);
+ if(page==='球員點將錄'&&$('tmPlayerQuery')){
+  const input=$('tmPlayerQuery');tmFindPlayer(input);
+  if(focused){input.focus({preventScroll:true});input.setSelectionRange(pos,pos)}
+ }
+ window.tmPublicMedia?.()
+}
 function tmRenderView(){
  $('main').classList.toggle('tmOpsPage',tmOpsPages.includes(page));
  $('main').classList.toggle('tmDataView',['數據中心','進階數據','球員個人資料','賽事中心'].includes(page));tmDirectPage();tmBottomNav(); let logoSrc=tmSafeImage(D.logo)||'logo.webp',logoImg=$('logo').querySelector('img');if(!logoImg||logoImg.getAttribute('src')!==logoSrc){logoImg=document.createElement('img');logoImg.alt='媒體聯隊隊徽';logoImg.decoding='async';logoImg.src=logoSrc;$('logo').replaceChildren(logoImg)}$('nav').innerHTML=tmGroupedNav();
@@ -1103,15 +1127,16 @@ let done=tmDone(),w=done.filter(g=>tmResult(g)==='勝').length,l=done.filter(g=>
 }
 function toggleMenu(force){let open=typeof force==="boolean"?force:!$("nav").classList.contains("open");$("nav").classList.toggle("open",open);$("menuShade").classList.toggle("open",open);$("menuToggle").setAttribute("aria-expanded",String(open));$("menuToggle").setAttribute("aria-label",open?"關閉選單":"展開選單");}document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(tmNavGroup)tmNavToggle(tmNavGroup);else if($("nav").classList.contains("open")){toggleMenu(false);$("menuToggle").focus()}}});window.addEventListener("resize",()=>{if(innerWidth>900)toggleMenu(false)});function go(p){
  if(!tmDiscardEdits())return;
- if(page==='經費管理'&&p!==page&&!receiptLeave())return;
+ if(page==='經費管理'&&p!==page&&!financeDiscard())return;
  tmOpenDuesAfterLogin=tmOpenFinanceAfterLogin=false;
  if(p==='管理員')tmDeskArea='home';
  if(page!==p){
+  if(p==='球員點將錄'&&page!=='球員個人資料')tmRosterText='';
   tmHistoryOpen.login=tmHistoryOpen.version=false;
-  if(page==='球員繳費管理'&&!duesBusy){tmFeeDraft=null;tmFeeNotice=''}
+  if(page==='球員繳費管理'&&!tmLeaveDues())return;
  }
  tmRankReset();if(p==='智慧排陣'&&!admin)return;if(p==='資訊安全中心'&&(!admin||!superAdmin))return;if(['經費管理','管理儀表板','球員繳費管理','年度經費報表'].includes(p)&&!admin)return;if(p==='登入與版本紀錄'&&(!admin||!superAdmin))return;if((p==='報名中心'||p==='報名暫停')&&!REGISTRATION_ENABLED)return;if((p==='出勤管理'||p==='使用手冊')&&!admin)p='管理員';if(page==="聯盟戰績"||p==="聯盟戰績")tmLgReset();toggleMenu(false);tmNavGroup="";page=p;render();if(p==='報名中心'&&window.regAPI)regLoad();window.scrollTo(0,0)}function player(id){let p=D.players.find(p=>p.id===id),a=calc(id);$('main').innerHTML=`<button onclick="go('球員點將錄')">返回點將錄</button>`+panel(E(p.name)+' #'+E(p.no),`<div style="max-width:180px">${photo(p)}</div><p>守備志願：${E(p.p1)} / ${E(p.p2)} / ${E(p.p3)}　${E(p.hand)}打</p>`)+panel('賽季打擊成績',table(keys,[vals(a)]))+panel('安打分布',[['一壘打',a.H-a['2B']-a['3B']-a.HR],['二壘打',a['2B']],['三壘打',a['3B']],['全壘打',a.HR]].map(([k,v])=>`<p>${k} ${v}</p><div class="bar"><i style="width:${a.H?v/a.H*100:0}%"></i></div>`).join(''))+panel('投手與守備',table(['投球出局數','自責分','刺殺','助殺','失誤','守備率'],[[a.OUT,a.ER,a.PO,a.A,a.ERR,fmt(a.PO+a.A+a.ERR?(a.PO+a.A)/(a.PO+a.A+a.ERR):null)]]))+panel('逐場紀錄',table(['日期','對手','AB','H','HR','RBI'],D.stats.filter(s=>s.pid===id&&gs().some(g=>g.id===s.gid&&g.us!==null)).map(s=>{let g=D.games.find(g=>g.id===s.gid);return[g.date,E(g.opp),s.AB,s.H,s.HR,s.RBI]})))}function game(id){let g=D.games.find(g=>g.id===id);$('main').innerHTML=`<button onclick="go('比賽結果')">返回</button>`+panel(`媒體聯隊 ${g.us} : ${g.them} ${E(g.opp)}`,table(['球員',...fields],D.stats.filter(s=>s.gid===id).map(s=>[link(D.players.find(p=>p.id===s.pid)),...fields.map(k=>s[k]||0)])))}
-const versionHistory=[["V6.5.0","2026-12-19","經費收支可選擇多份憑證、拍照或補傳，失敗可單獨重試。新增 Drive 連線測試，修正附件權限規則。",""],["V6.4.0","2026-12-17","球員繳費支援批次新增與預覽，自動略過已登錄的球員。登入與版本紀錄各先顯示 5 筆，投球排行榜可切換排序。",""],["V6.3.0","2026-12-17","新增手機底部管理入口、賽事快速登錄與待核對清單。依權限整理後台，改善手機出勤、球員成績及財務明細。",""],["V6.2.0","2026-12-17","夜間部首頁與球隊介紹換新，整合即時戰況、賽程和賽果。加強手機版逐局比分、球員比較及排行榜顯示。",""],["V6.1.3","2026-12-17","更新球隊介紹、基本資料、理念、沿革與組織，球員人數依點將錄自動統計。",""],["V6.1.2","2026-12-17","投球榜依賽季奪三振數由多到少排列，同數並列。賽季和個人投球表新增奪三振欄位。",""],["V6.1.1","2026-12-17","打擊榜前五名及欄位排序、防禦率統一顯示兩位小數、照片按需載入及完賽統計修正",""],["V6.1.0","2026-12-16","聯盟戰績可登錄其他隊賽果、區分同日雙重賽，新增對戰和攻守近況分頁",""],["V6.0.6","2026-12-16","守備全壘打預填失分、比分與投手成績同步，完賽前確認勝敗投、救援及中繼",""],["V6.0.5","2026-12-16","紙本賽事補登可填逐局比分、未定先發守位及替補棒次",""],["V6.0.4","2026-12-16","關於我們名稱修正及團體合照版面",""],["V6.0.3","2026-12-16","網站標題改為台南媒體聯隊",""],["V6.0.2","2026-12-16","關於我們空白版面、保留首頁賽事提醒",""],["V6.0.1","2026-12-16","六大分類摺疊導覽、補齊選單圖示及手機選單縮短",""],["V6.0.0","2026-12-16","APP 3.0：球員比較、對戰分析、榮譽榜、智慧排陣及賽事提醒",""],["V5.1.0","2026-12-16","資安中心、閒置登出、圖片來源限制及基礎 CSP",""],["V5.0.0","2026-12-16","APP 2.0：整合賽事中心、PNG 戰報、生涯里程碑",""],["V4.16.2","2026-12-16","照片延遲解碼、成績索引、花絮分組及隊徽重繪優化",""],["V4.16.1","2026-12-16","手機底部快速導覽、深色模式及安全區適配",""],["V4.16.0","2026-12-16","全站視覺系統、首頁賽事卡片、球員卡片及手機排版",""],["V4.15.0","2026-12-16","YouTube 賽事重播、影片縮圖、場次連結及站內播放器",""],["V4.14.0","2026-12-16","經費附件、Google Drive 自動歸檔及管理員安全上傳","https://github.com/asd124500755-boop/tainan-media/commit/d4b3cd5e2f76ffcbb5c11cb97c5fdf926d35d9b9"],["V4.13.0","2026-12-16","管理儀表板、年度經費、球員繳費、出勤私有化及成績完整性檢查","https://github.com/asd124500755-boop/tainan-media/commit/61116c9a6bea096e89901d9dc02f3ca15ad10f9f"],["V4.12.0","2026-12-16","登入紀錄、版本歷程、經費收支管理及資料同步與賽事邏輯防護","https://github.com/asd124500755-boop/tainan-media/commit/347defb9bf886b48b5e75d643c5a90f347f68bd8"],["V4.11.3","2026-12-16","暫停報名中心、專屬報名碼縮短","https://github.com/asd124500755-boop/tainan-media/commit/0fb51549dfb79fea11b35cc5f0d02dc7b6e54043"],["V4.11.2","2026-12-16","LINE 報名連結直接複製","https://github.com/asd124500755-boop/tainan-media/commit/580f7466c024a336a4ad801b69be81cae1834a60"],["V4.11.1","2026-12-16","顯示及複製共同報名網址","https://github.com/asd124500755-boop/tainan-media/commit/0e65933424860f71912fb6613ac3c0ce89349e42"],["V4.11.0","2026-12-16","球員報名、專屬碼及兩場自動排陣","https://github.com/asd124500755-boop/tainan-media/commit/7f8542bf03c35a282af4ec9958662a7d512a869f"],["V4.10.7","2026-12-16","出勤清除按鈕位置優化","https://github.com/asd124500755-boop/tainan-media/commit/59b2f0d79b86fec9af6b3cce36f7a9ef7634f9ce"],["V4.10.6","2026-12-16","移除測試出勤、單日清除與待補登狀態","https://github.com/asd124500755-boop/tainan-media/commit/237d1b5e0324c744366c1c90f0ed6ecb6cf39e19"],["V4.10.5","2026-12-16","修正即時記錄的稽核權限相容性","https://github.com/asd124500755-boop/tainan-media/commit/aa2e748195bde4e724fbc39b1c5ce75785aef855"],["V4.10.4","2026-12-16","賽後戰報、MVP 推薦、先發圖分享","https://github.com/asd124500755-boop/tainan-media/commit/5d8ed488ca7072ddef26a479a10c5599e5f44658"],["V4.10.3","2026-12-16","即時交易防衝突、重試與比分控制","https://github.com/asd124500755-boop/tainan-media/commit/cdeddaf5180b8d7e9992dbcab8ff41ec99a9f95f"],["V4.10.2","2026-12-16","管理員手冊與文字整理","https://github.com/asd124500755-boop/tainan-media/commit/c159b3365f25703ee5a9b50e9d862cbd2602893c"],["V4.10.1","2026-12-15","取消未完賽的即時記錄","https://github.com/asd124500755-boop/tainan-media/commit/1a5adc17a9b26ad49257690722ad0a7607f5146d"],["V4.10.0","2026-12-15","兩局一組、五分上限及七局賽制","https://github.com/asd124500755-boop/tainan-media/commit/a71b9a2cdd5ccee950524e79dd00d58636d2c9b6"],["V4.9.8","2026-12-15","即時投球、守備失誤與責任投手","https://github.com/asd124500755-boop/tainan-media/commit/791209ae206c70d468518a6932b13c40be4d8eff"],["V4.9.7","2026-12-15","即時記錄移除觸身與犧牲觸擊","https://github.com/asd124500755-boop/tainan-media/commit/67ec5e8e13bd2493ff36cf1c5a76af83ebcecabd"],["V4.9.6","2026-12-15","彈性棒數、先發守位與重複檢查","https://github.com/asd124500755-boop/tainan-media/commit/d8c3e6b49df460c7daa5bcdbd38bdc1cdbcd5734"],["V4.9.5","2026-12-15","即時操作體驗、手機版本更新","https://github.com/asd124500755-boop/tainan-media/commit/0423d607c12d6bac2a0ee3a53daadf6f2ee18ba0"],["V4.9.1","2026-12-15","逐局比分、跑者、守備及出勤整合","https://github.com/asd124500755-boop/tainan-media/commit/21e696c5a8a99e4bc4658259aa88d2b0f842e591"],["V4.9.0","2026-12-15","即時賽事與成績中心","https://github.com/asd124500755-boop/tainan-media/commit/36923f853c38dcf9ba00620c0b2fbd1acdc16660"],["V4.8.0","2026-12-15","手機 App 安裝及離線提示","https://github.com/asd124500755-boop/tainan-media/commit/44260ce84e1db1cc83a2d87029d75587f279347d"],["V4.7.1","2026-12-15","新增管理員設定","https://github.com/asd124500755-boop/tainan-media/commit/13e8860b36faaab5ac9cdd86748d88c7147ab442"],["V4.7.0","2026-12-15","管理員問候與稽核記錄","https://github.com/asd124500755-boop/tainan-media/commit/3bc86a05bededd4d7ce9e49e9e84d96e4d87e487"],["V4.6.4","2026-12-15","最高管理員權限與刪除防護","https://github.com/asd124500755-boop/tainan-media/commit/9fa059341314bb327414d9f854f6b3f10f2fa77f"],["V4.6.3","2026-12-15","新增管理員授權","https://github.com/asd124500755-boop/tainan-media/commit/2b615163e3e1979540fbc75973066e3d546e466c"],["V4.6.2","2026-12-15","Google Drive 相簿封面優化","https://github.com/asd124500755-boop/tainan-media/commit/598bbb34b559915557eedefc92196c91baea22ca"],["V4.6.1","2026-12-15","出勤管理僅顯示於管理員","https://github.com/asd124500755-boop/tainan-media/commit/8e65cb1e2b8d72eaea7c7ab40cebff1db6296f6b"],["V4.6.0","2026-12-15","出勤與 CSV 匯出","https://github.com/asd124500755-boop/tainan-media/commit/a55bd202cc1190ff5efa15206c945ecf4cb8b0e0"]];
+const versionHistory=[["V6.5.1","2026-12-19","改善慢速連線下的收支同步與附件上傳，保護編輯中的資料，修正隊費預設金額與逐局比分核對。點將錄可搜尋姓名、背號或守位。",""],["V6.5.0","2026-12-19","經費收支可選擇多份憑證、拍照或補傳，失敗可單獨重試。新增 Drive 連線測試，修正附件權限規則。",""],["V6.4.0","2026-12-17","球員繳費支援批次新增與預覽，自動略過已登錄的球員。登入與版本紀錄各先顯示 5 筆，投球排行榜可切換排序。",""],["V6.3.0","2026-12-17","新增手機底部管理入口、賽事快速登錄與待核對清單。依權限整理後台，改善手機出勤、球員成績及財務明細。",""],["V6.2.0","2026-12-17","夜間部首頁與球隊介紹換新，整合即時戰況、賽程和賽果。加強手機版逐局比分、球員比較及排行榜顯示。",""],["V6.1.3","2026-12-17","更新球隊介紹、基本資料、理念、沿革與組織，球員人數依點將錄自動統計。",""],["V6.1.2","2026-12-17","投球榜依賽季奪三振數由多到少排列，同數並列。賽季和個人投球表新增奪三振欄位。",""],["V6.1.1","2026-12-17","打擊榜前五名及欄位排序、防禦率統一顯示兩位小數、照片按需載入及完賽統計修正",""],["V6.1.0","2026-12-16","聯盟戰績可登錄其他隊賽果、區分同日雙重賽，新增對戰和攻守近況分頁",""],["V6.0.6","2026-12-16","守備全壘打預填失分、比分與投手成績同步，完賽前確認勝敗投、救援及中繼",""],["V6.0.5","2026-12-16","紙本賽事補登可填逐局比分、未定先發守位及替補棒次",""],["V6.0.4","2026-12-16","關於我們名稱修正及團體合照版面",""],["V6.0.3","2026-12-16","網站標題改為台南媒體聯隊",""],["V6.0.2","2026-12-16","關於我們空白版面、保留首頁賽事提醒",""],["V6.0.1","2026-12-16","六大分類摺疊導覽、補齊選單圖示及手機選單縮短",""],["V6.0.0","2026-12-16","APP 3.0：球員比較、對戰分析、榮譽榜、智慧排陣及賽事提醒",""],["V5.1.0","2026-12-16","資安中心、閒置登出、圖片來源限制及基礎 CSP",""],["V5.0.0","2026-12-16","APP 2.0：整合賽事中心、PNG 戰報、生涯里程碑",""],["V4.16.2","2026-12-16","照片延遲解碼、成績索引、花絮分組及隊徽重繪優化",""],["V4.16.1","2026-12-16","手機底部快速導覽、深色模式及安全區適配",""],["V4.16.0","2026-12-16","全站視覺系統、首頁賽事卡片、球員卡片及手機排版",""],["V4.15.0","2026-12-16","YouTube 賽事重播、影片縮圖、場次連結及站內播放器",""],["V4.14.0","2026-12-16","經費附件、Google Drive 自動歸檔及管理員安全上傳","https://github.com/asd124500755-boop/tainan-media/commit/d4b3cd5e2f76ffcbb5c11cb97c5fdf926d35d9b9"],["V4.13.0","2026-12-16","管理儀表板、年度經費、球員繳費、出勤私有化及成績完整性檢查","https://github.com/asd124500755-boop/tainan-media/commit/61116c9a6bea096e89901d9dc02f3ca15ad10f9f"],["V4.12.0","2026-12-16","登入紀錄、版本歷程、經費收支管理及資料同步與賽事邏輯防護","https://github.com/asd124500755-boop/tainan-media/commit/347defb9bf886b48b5e75d643c5a90f347f68bd8"],["V4.11.3","2026-12-16","暫停報名中心、專屬報名碼縮短","https://github.com/asd124500755-boop/tainan-media/commit/0fb51549dfb79fea11b35cc5f0d02dc7b6e54043"],["V4.11.2","2026-12-16","LINE 報名連結直接複製","https://github.com/asd124500755-boop/tainan-media/commit/580f7466c024a336a4ad801b69be81cae1834a60"],["V4.11.1","2026-12-16","顯示及複製共同報名網址","https://github.com/asd124500755-boop/tainan-media/commit/0e65933424860f71912fb6613ac3c0ce89349e42"],["V4.11.0","2026-12-16","球員報名、專屬碼及兩場自動排陣","https://github.com/asd124500755-boop/tainan-media/commit/7f8542bf03c35a282af4ec9958662a7d512a869f"],["V4.10.7","2026-12-16","出勤清除按鈕位置優化","https://github.com/asd124500755-boop/tainan-media/commit/59b2f0d79b86fec9af6b3cce36f7a9ef7634f9ce"],["V4.10.6","2026-12-16","移除測試出勤、單日清除與待補登狀態","https://github.com/asd124500755-boop/tainan-media/commit/237d1b5e0324c744366c1c90f0ed6ecb6cf39e19"],["V4.10.5","2026-12-16","修正即時記錄的稽核權限相容性","https://github.com/asd124500755-boop/tainan-media/commit/aa2e748195bde4e724fbc39b1c5ce75785aef855"],["V4.10.4","2026-12-16","賽後戰報、MVP 推薦、先發圖分享","https://github.com/asd124500755-boop/tainan-media/commit/5d8ed488ca7072ddef26a479a10c5599e5f44658"],["V4.10.3","2026-12-16","即時交易防衝突、重試與比分控制","https://github.com/asd124500755-boop/tainan-media/commit/cdeddaf5180b8d7e9992dbcab8ff41ec99a9f95f"],["V4.10.2","2026-12-16","管理員手冊與文字整理","https://github.com/asd124500755-boop/tainan-media/commit/c159b3365f25703ee5a9b50e9d862cbd2602893c"],["V4.10.1","2026-12-15","取消未完賽的即時記錄","https://github.com/asd124500755-boop/tainan-media/commit/1a5adc17a9b26ad49257690722ad0a7607f5146d"],["V4.10.0","2026-12-15","兩局一組、五分上限及七局賽制","https://github.com/asd124500755-boop/tainan-media/commit/a71b9a2cdd5ccee950524e79dd00d58636d2c9b6"],["V4.9.8","2026-12-15","即時投球、守備失誤與責任投手","https://github.com/asd124500755-boop/tainan-media/commit/791209ae206c70d468518a6932b13c40be4d8eff"],["V4.9.7","2026-12-15","即時記錄移除觸身與犧牲觸擊","https://github.com/asd124500755-boop/tainan-media/commit/67ec5e8e13bd2493ff36cf1c5a76af83ebcecabd"],["V4.9.6","2026-12-15","彈性棒數、先發守位與重複檢查","https://github.com/asd124500755-boop/tainan-media/commit/d8c3e6b49df460c7daa5bcdbd38bdc1cdbcd5734"],["V4.9.5","2026-12-15","即時操作體驗、手機版本更新","https://github.com/asd124500755-boop/tainan-media/commit/0423d607c12d6bac2a0ee3a53daadf6f2ee18ba0"],["V4.9.1","2026-12-15","逐局比分、跑者、守備及出勤整合","https://github.com/asd124500755-boop/tainan-media/commit/21e696c5a8a99e4bc4658259aa88d2b0f842e591"],["V4.9.0","2026-12-15","即時賽事與成績中心","https://github.com/asd124500755-boop/tainan-media/commit/36923f853c38dcf9ba00620c0b2fbd1acdc16660"],["V4.8.0","2026-12-15","手機 App 安裝及離線提示","https://github.com/asd124500755-boop/tainan-media/commit/44260ce84e1db1cc83a2d87029d75587f279347d"],["V4.7.1","2026-12-15","新增管理員設定","https://github.com/asd124500755-boop/tainan-media/commit/13e8860b36faaab5ac9cdd86748d88c7147ab442"],["V4.7.0","2026-12-15","管理員問候與稽核記錄","https://github.com/asd124500755-boop/tainan-media/commit/3bc86a05bededd4d7ce9e49e9e84d96e4d87e487"],["V4.6.4","2026-12-15","最高管理員權限與刪除防護","https://github.com/asd124500755-boop/tainan-media/commit/9fa059341314bb327414d9f854f6b3f10f2fa77f"],["V4.6.3","2026-12-15","新增管理員授權","https://github.com/asd124500755-boop/tainan-media/commit/2b615163e3e1979540fbc75973066e3d546e466c"],["V4.6.2","2026-12-15","Google Drive 相簿封面優化","https://github.com/asd124500755-boop/tainan-media/commit/598bbb34b559915557eedefc92196c91baea22ca"],["V4.6.1","2026-12-15","出勤管理僅顯示於管理員","https://github.com/asd124500755-boop/tainan-media/commit/8e65cb1e2b8d72eaea7c7ab40cebff1db6296f6b"],["V4.6.0","2026-12-15","出勤與 CSV 匯出","https://github.com/asd124500755-boop/tainan-media/commit/a55bd202cc1190ff5efa15206c945ecf4cb8b0e0"]];
 const tmHistoryOpen={login:false,version:false};
 function tmHistoryToggle(key){
  if(!superAdmin||!admin||page!=='登入與版本紀錄'||!Object.hasOwn(tmHistoryOpen,key))return;
@@ -1152,9 +1177,9 @@ window.cloudLoginAudit=(rows,status)=>{loginRows=rows;loginAuditStatus=status;if
 const financeRules="// V4.12.0 球隊經費管理\n    match /teamFinance/{id} {\n      function validFinance() {\n        let d = request.resource.data;\n        return d.keys().hasOnly(['date','type','item','amount','note','createdAt','createdBy','updatedAt','updatedBy']) &&\n          d.keys().hasAll(['date','type','item','amount','note','createdAt','createdBy','updatedAt','updatedBy']) &&\n          d.date is string && d.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&\n          d.type in ['income','expense'] &&\n          d.item is string && d.item.size() > 0 && d.item.size() <= 100 &&\n          d.amount is int && d.amount > 0 && d.amount <= 1000000000 &&\n          d.note is string && d.note.size() <= 500 &&\n          d.updatedBy == request.auth.uid && d.updatedAt == request.time;\n      }\n      allow read: if isAdmin();\n      allow create: if isAdmin() && validFinance() &&\n        request.resource.data.createdBy == request.auth.uid &&\n        request.resource.data.createdAt == request.time;\n      allow update: if isAdmin() && validFinance() &&\n        request.resource.data.createdBy == resource.data.createdBy &&\n        request.resource.data.createdAt == resource.data.createdAt;\n      allow delete: if isSuperAdmin();\n    }";
 let financeRows=[],financeStatus='尚未連線',financeBusy=false,financePeriod='',financeDraft=null,financeEditId='',financeExpected=null;
 const financeMoney=n=>Number(n||0).toLocaleString('zh-TW');
-function financeReset(){attachmentReset();financeRows=[];financeStatus='尚未連線';financeBusy=false;financePeriod='';financeDraft=null;financeEditId='';financeExpected=null}
+function financeReset(){attachmentReset();financeWaiter?.();financeFeedback=financeOriginal=null;financeRows=[];financeStatus='尚未連線';financeBusy=false;financePeriod='';financeDraft=null;financeEditId='';financeExpected=null}
 function financeBlank(){return {date:regToday(),type:'income',item:'',amount:'',note:''}}
-window.cloudFinance=(rows,status)=>{financeRows=rows;financeStatus=status;if(admin&&['經費管理','管理儀表板','年度經費報表'].includes(page))render()};
+window.cloudFinance=(rows,status)=>{financeRows=rows;financeStatus=status;financeWaiter?.();if(admin&&['經費管理','管理儀表板','年度經費報表'].includes(page))tmSyncView()};
 function financeFiltered(){return financeRows.filter(r=>!financePeriod||r.date?.startsWith(financePeriod)).sort((a,b)=>b.date.localeCompare(a.date)||(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0))}
 function financeTotals(rows){let income=0,expense=0;for(let r of rows){if(r.type==='income')income+=r.amount;else if(r.type==='expense')expense+=r.amount}return {income,expense,balance:income-expense}}
 const ATTACHMENT_FOLDER='https://drive.google.com/drive/folders/1DU44pFtPyyzk34T6Vaa0glkvhAC8wWfB';
@@ -1169,6 +1194,29 @@ function attachmentReset(){
  receiptQueue=[];receiptDraftUrl=null;receiptBusy=receiptConfigBusy=receiptSetupOpen=false;
 }
 function validUploadEndpoint(url){return typeof url==='string'&&/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url)}
+// Don't lose a mobile keyboard or interrupt a composing character on background sync.
+let tmComposing=null,tmPendingView=false;
+document.addEventListener('compositionstart',e=>{tmComposing=e.target});
+document.addEventListener('compositionend',()=>{
+ tmComposing=null;
+ if(tmPendingView){tmPendingView=false;setTimeout(()=>{if(admin&&['經費管理','球員繳費管理'].includes(page))tmSyncView()},0)}
+});
+function tmSyncView(){
+ const active=document.activeElement;
+ if(tmComposing?.isConnected&&tmComposing===active){tmPendingView=true;return}
+ const form=active?.closest('#tmFinanceEdit,#tmDuesEdit,#tmFeeBatch,#receiptSetup');
+ if(!form||!active.matches('input:not([type="file"]),textarea,select'))return render();
+ const start=active.selectionStart,end=active.selectionEnd;
+ const selector=active.id?'#'+CSS.escape(active.id):active.name?'[name="'+CSS.escape(active.name)+'"]':null;
+ const top=active.getBoundingClientRect().top;
+ render();
+ const el=selector&&$(form.id)?.querySelector(selector);
+ if(el&&!el.disabled&&el.type===active.type){
+  el.focus({preventScroll:true});
+  if(start!==null)el.setSelectionRange(start,end);
+  window.scrollBy(0,el.getBoundingClientRect().top-top);
+ }
+}
 function receiptRender(){if(admin&&page==='經費管理')render()}
 window.cloudAttachments=(rows,status)=>{
  attachmentRows=rows;attachmentStatus=status;
@@ -1177,11 +1225,11 @@ window.cloudAttachments=(rows,status)=>{
   receiptQueue=receiptQueue.filter(q=>!rows.some(r=>r.id===q.id&&r.financeId===attachmentSelected));
   if(receiptQueue.length<before)receiptNotice='雲端已確認收到附件。';
  }
- receiptRender();
+ if(admin&&page==='經費管理')tmSyncView();
 };
 window.cloudAttachmentConfig=(url,status)=>{
  if(url!==attachmentEndpoint)receiptCheck='';
- attachmentEndpoint=url;attachmentConfigStatus=status;receiptRender();
+ attachmentEndpoint=url;attachmentConfigStatus=status;if(admin&&page==='經費管理')tmSyncView();
 };
 function receiptRulesReady(){return attachmentStatus==='已同步附件'&&attachmentConfigStatus==='已同步設定'}
 function receiptReady(){return receiptRulesReady()&&validUploadEndpoint(attachmentEndpoint)&&!!window.attachmentAPI&&financeStatus==='已同步雲端經費'&&admin}
@@ -1191,8 +1239,9 @@ function receiptLeave(){
  if(receiptQueue.length&&!confirm('仍有未上傳的檔案，確定要清除待上傳清單嗎？'))return false;
  receiptQueue=[];receiptNotice=attachmentSelected='';return true;
 }
-function attachmentCell(id){
- const n=attachmentRows.filter(r=>r.financeId===id).length;
+function attachmentCell(id,n=0){
+ if(attachmentStatus!=='已同步附件')return '<span class="muted">附件未同步</span>';
+
  return `<button type="button" data-id="${E(id)}" onclick="attachmentOpen(this.dataset.id)" ${receiptDisabled()?'disabled':''}>${n?'附件 '+n+' 份':'補傳附件'}</button>`;
 }
 function attachmentOpen(id){
@@ -1208,7 +1257,7 @@ function receiptHint(){
 }
 function receiptSize(n){return n>=1048576?(n/1048576).toFixed(2)+' MB':Math.ceil(n/1024)+' KB'}
 function receiptChooser(){
- const ready=receiptReady(),disabled=receiptDisabled()||!ready;
+ const ready=receiptReady(),disabled=receiptDisabled()||!ready||attachmentSelected&&!financeRows.some(r=>r.id===attachmentSelected);
  return `<div class="tmReceipt">
  <div class="trHead"><strong>收據與付款證明</strong><span>${receiptQueue.length?'待上傳 '+receiptQueue.length+' 份':'選填'}</span></div>
  <p>JPG、PNG 或 PDF，可選多份，每份上限 5 MB。</p>
@@ -1234,11 +1283,12 @@ function attachmentChoose(input){
 }
 function attachmentPanel(){
  const fin=financeRows.find(r=>r.id===attachmentSelected),rows=attachmentRows.filter(r=>r.financeId===attachmentSelected);
+ const waiting=financeBusy||financeStatus!=='已同步雲端經費';
  return `<section id="attachmentCard" class="panel"><div class="trHead"><h3>經費附件</h3><button type="button" class="trLink" onclick="attachmentClose()" ${receiptDisabled()?'disabled':''}>關閉</button></div>
- ${fin?`<strong>${E(fin.item)}</strong><p>${E(fin.date)}　${fin.type==='income'?'收入':'支出'} NT$ ${financeMoney(fin.amount)}</p>`:'<p>找不到這筆收支，僅可查閱已連結的檔案。</p>'}
- ${fin?receiptChooser():''}
+ ${fin?`<strong>${E(fin.item)}</strong><p>${E(fin.date)}　${fin.type==='income'?'收入':'支出'} NT$ ${financeMoney(fin.amount)}</p>`:waiting?'<p>正在等候收支明細同步…</p>':'<p>目前找不到這筆收支，請先核對明細。已選的檔案尚未上傳。</p>'}
+ ${fin||receiptQueue.length?receiptChooser():''}
  ${fin?`<button type="button" class="trSubmit" onclick="attachmentUpload()" ${!receiptReady()||!receiptQueue.length||receiptDisabled()?'disabled':''}>${receiptBusy?'正在上傳…':'上傳至 Google Drive'}</button>`:''}
- <h4>已連結附件（${rows.length}）</h4>
+ <h4>${attachmentStatus==='已同步附件'?'已連結附件（'+rows.length+'）':'附件清單尚未同步'}</h4>
  ${rows.map(r=>`<div class="trFile"><span>${attachmentLink(r)?`<a href="${E(attachmentLink(r))}" target="_blank" rel="noopener noreferrer">${E(r.name)} ↗</a>`:E(r.name)}<small>${receiptSize(r.size)}</small></span>${superAdmin?`<button type="button" class="danger" data-id="${E(r.id)}" onclick="attachmentUnlink(this.dataset.id)" ${receiptDisabled()||attachmentStatus!=='已同步附件'?'disabled':''}>解除連結</button>`:''}</div>`).join('')}
  ${rows.length?'<p class="muted">點檔名查看原檔，請使用有資料夾檢視權限的 Google 帳號。</p>':''}
  </section>`;
@@ -1246,7 +1296,8 @@ function attachmentPanel(){
 function receiptShowSettings(){receiptSetupOpen=true;$('receiptSetup').open=true;tmFocusEditor('receiptSetup')}
 function attachmentSettings(){
  const linked=validUploadEndpoint(attachmentEndpoint),rules=receiptRulesReady();
- const lost=financeStatus==='已同步雲端經費'?attachmentRows.filter(r=>!financeRows.some(f=>f.id===r.financeId)):[];
+ const ledgerIds=new Set(financeRows.map(r=>r.id));
+ const lost=financeStatus==='已同步雲端經費'&&attachmentStatus==='已同步附件'?attachmentRows.filter(r=>!ledgerIds.has(r.financeId)):[];
  return `<section class="panel"><details class="trSetup" id="receiptSetup" ${receiptSetupOpen?'open':''} ontoggle="if(this.isConnected)receiptSetupOpen=this.open">
  <summary>Google Drive 憑證設定　<small>${!rules?'等待權限':linked?'已設定':'待連接'}</small></summary>
  <p>檔案存入 <a href="${ATTACHMENT_FOLDER}" target="_blank" rel="noopener noreferrer">媒體聯隊經費憑證 ↗</a>，依年度、收支及月份歸檔。資料夾請維持限制存取。</p>
@@ -1374,19 +1425,99 @@ async function attachmentUnlink(id){
 
 function financeView(){
  if(!admin||!window.cloudMode)return panel('權限不足','僅管理員可使用');
- let f=financeDraft||=financeBlank(),rows=financeFiltered(),t=financeTotals(rows),all=financeTotals(financeRows),months=[...new Set(financeRows.map(r=>r.date.slice(0,7)))].sort().reverse(),ready=financeStatus==='已同步雲端經費';
- return '<button onclick="go(\'管理員\')">返回管理員後台</button>'+panel('經費管理','<p class="muted">新台幣（NT$）｜僅管理員可查看及登錄；最高管理員可刪除</p><p role="status">'+E(financeStatus)+'</p><div class="metrics">'+[['收入合計',t.income],['支出合計',t.expense],['收支淨額',t.balance]].map(([k,v])=>'<div class="metric"><b>'+financeMoney(v)+'</b>'+k+'</div>').join('')+'</div><p>全部紀錄累計結餘：<strong>NT$ '+financeMoney(all.balance)+'</strong></p><div class="regActions"><label>月份<select onchange="financePeriod=this.value;render()"><option value="">全部月份</option>'+months.map(m=>'<option '+(financePeriod===m?'selected':'')+'>'+E(m)+'</option>').join('')+'</select></label><button onclick="financeExport()" '+(!ready?'disabled':'')+'>匯出 CSV（Excel 可開啟）</button></div>')+
- panel(financeEditId?'編輯收支':'新增收支','<form id="tmFinanceEdit" onsubmit="event.preventDefault();financeSave(this)"><div class="regActions"><label>日期<input type="date" required name="date" value="'+E(f.date)+'" oninput="financeDraft.date=this.value"></label><label>類型<select name="type" onchange="financeDraft.type=this.value"><option value="income" '+(f.type==='income'?'selected':'')+'>收入</option><option value="expense" '+(f.type==='expense'?'selected':'')+'>支出</option></select></label><label>項目<input name="item" required maxlength="100" placeholder="例如：隊費、場地費" value="'+E(f.item)+'" oninput="financeDraft.item=this.value"></label><label>金額（元）<input name="amount" type="number" min="1" max="1000000000" step="1" required value="'+E(f.amount)+'" oninput="financeDraft.amount=this.value"></label></div><label>備註<textarea name="note" maxlength="500" oninput="financeDraft.note=this.value">'+E(f.note)+'</textarea></label>'+(attachmentSelected?'<p>如要為此表單選檔，請先關閉下方的經費附件。</p>':receiptChooser())+'<button class="trSubmit" '+(!ready||receiptDisabled()||attachmentSelected&&receiptQueue.length?'disabled':'')+'>'+ (financeEditId?'儲存修改':'新增紀錄')+(!attachmentSelected&&receiptQueue.length?'並上傳':'')+'</button> '+(financeEditId?'<button type="button" onclick="financeCancel()">取消編輯</button>':'')+'</form>')+
- (attachmentSelected?attachmentPanel():'')+
- panel('收支明細','<p id="receiptDetails">'+rows.length+' 筆紀錄</p>'+tmEntryTable(['日期','收支','項目','收入','支出','備註','附件','操作'],rows.map(r=>[E(r.date),r.type==='income'?'收入':'支出',E(r.item),r.type==='income'?financeMoney(r.amount):'—',r.type==='expense'?financeMoney(r.amount):'—',E(r.note),attachmentCell(r.id),'<button data-id="'+E(r.id)+'" onclick="financeEdit(this.dataset.id)" '+(!ready||receiptDisabled()?'disabled':'')+'>編輯</button> '+(superAdmin?'<button class="danger" data-id="'+E(r.id)+'" onclick="financeDelete(this.dataset.id)" '+(!ready||receiptDisabled()?'disabled':'')+'>刪除</button>':'')])) )+(superAdmin?attachmentSettings():'');
+ const f=financeDraft||=financeBlank(),ready=financeStatus==='已同步雲端經費',busy=receiptDisabled();
+ const rows=financeFiltered(),t=financeTotals(rows),all=financeTotals(financeRows);
+ const linked=new Map();
+ for(const {financeId} of attachmentRows)linked.set(financeId,(linked.get(financeId)||0)+1);
+ const months=[...new Set(financeRows.map(r=>r.date.slice(0,7)))].sort().reverse();
+ if(financePeriod&&!months.includes(financePeriod))months.unshift(financePeriod);
+ const overview=panel('經費管理',`
+ <p class="muted">僅管理員可查看及登錄。球員繳費與收支分開計算，實收隊費需另行入帳。</p>
+ <p role="status">${E(financeStatus)} · ${E(attachmentStatus||'等待附件同步')}</p>
+ <div class="metrics">${[['收入合計',t.income],['支出合計',t.expense],['收支淨額',t.balance]].map(([k,v])=>`<div class="metric"><b>${ready?financeMoney(v):'—'}</b>${k}</div>`).join('')}</div>
+ <p>全部紀錄累計結餘　<strong>${ready?'NT$ '+financeMoney(all.balance):'—'}</strong></p>
+ <div class="regActions"><label>月份<select onchange="financePeriod=this.value;render()" ${!ready||busy?'disabled':''}><option value="">全部月份</option>
+ ${months.map(m=>`<option ${financePeriod===m?'selected':''}>${E(m)}</option>`).join('')}</select></label>
+ <button onclick="financeExport()" ${!ready||busy?'disabled':''}>匯出 CSV（Excel 可開啟）</button></div>`);
+ const edit=panel(financeEditId?'編輯收支':'新增收支',`
+ <form id="tmFinanceEdit" onsubmit="event.preventDefault();financeSave(this)">
+ <fieldset ${busy?'disabled':''}>
+ <div class="regActions">
+ <label>日期<input type="date" required name="date" value="${E(f.date)}" oninput="financeDraft.date=this.value"></label>
+ <label>類型<select name="type" onchange="financeDraft.type=this.value"><option value="income" ${f.type==='income'?'selected':''}>收入</option><option value="expense" ${f.type==='expense'?'selected':''}>支出</option></select></label>
+ <label>項目<input name="item" required maxlength="100" placeholder="例如：隊費、場地費" value="${E(f.item)}" oninput="financeDraft.item=this.value"></label>
+ <label>金額（元）<input name="amount" type="number" inputmode="numeric" min="1" max="1000000000" step="1" required value="${E(f.amount)}" oninput="financeDraft.amount=this.value"></label></div>
+ <label>備註<textarea name="note" maxlength="500" oninput="financeDraft.note=this.value">${E(f.note)}</textarea></label>
+ </fieldset>
+ ${attachmentSelected?'<p>如要為此表單選檔，請先關閉下方的經費附件。</p>':receiptChooser()}
+ <button class="trSubmit" ${!ready||busy||attachmentSelected&&receiptQueue.length?'disabled':''}>${financeBusy?'儲存中…':(financeEditId?'儲存修改':'新增紀錄')+(!attachmentSelected&&receiptQueue.length?'並上傳':'')}</button>
+ ${financeEditId?'<button type="button" onclick="financeCancel()">取消編輯</button>':''}
+ ${!ready?'<p class="muted">尚未同步經費，暫時無法儲存。請保留此頁。</p>':''}</form>
+ ${financeResult()}`);
+ const details=ready?`<p id="receiptDetails">${E(financePeriod||'全部月份')} · ${rows.length} 筆紀錄</p>`+
+ (rows.length?tmEntryTable(['日期','收支','項目','收入','支出','備註','附件','操作'],rows.map(r=>[
+  E(r.date),r.type==='income'?'收入':'支出',E(r.item),r.type==='income'?financeMoney(r.amount):'—',r.type==='expense'?financeMoney(r.amount):'—',E(r.note),attachmentCell(r.id,linked.get(r.id)),
+  `<button data-id="${E(r.id)}" onclick="financeEdit(this.dataset.id)" ${busy?'disabled':''}>編輯</button> ${superAdmin?`<button class="danger" data-id="${E(r.id)}" onclick="financeDelete(this.dataset.id)" ${busy?'disabled':''}>刪除</button>`:''}`
+ ])):financePeriod?'<p class="muted">這個月尚無收支明細，請切換月份或選擇「全部月份」。</p>':'<p class="muted">雲端已同步，目前沒有收支紀錄。</p>'):
+ `<p id="receiptDetails">${E(financeStatus)}。同步完成後才會顯示金額與明細。</p>`;
+ return `<button onclick="go('管理員')">返回管理員後台</button>`+overview+edit+
+  (attachmentSelected?attachmentPanel():'')+panel('收支明細',details)+(superAdmin?attachmentSettings():'');
 }
-function financeCancel(){if(!receiptLeave())return;financeEditId='';financeExpected=null;financeDraft=financeBlank();render()}
+function financeCancel(){if(financeDiscard())render()}
 function tmFocusEditor(id){
  const form=$(id);
  if(form)form.scrollIntoView({block:'start',behavior:'instant'})
 }
-function financeEdit(id){if(!admin||!receiptLeave())return;let r=financeRows.find(x=>x.id===id);if(!r)return;financeEditId=id;financeExpected=r.updatedAt?.toMillis?.();financeDraft={date:r.date,type:r.type,item:r.item,amount:r.amount,note:r.note||''};render();tmFocusEditor('tmFinanceEdit')}
+function financeEdit(id){if(!admin||!financeDiscard())return;let r=financeRows.find(x=>x.id===id);if(!r)return;financeEditId=id;financeExpected=r.updatedAt?.toMillis?.();financeDraft={date:r.date,type:r.type,item:r.item,amount:r.amount,note:r.note||''};financeOriginal={...financeDraft};render();tmFocusEditor('tmFinanceEdit')}
 function financeValidate(v){return /^\d{4}-\d{2}-\d{2}$/.test(v.date)&&['income','expense'].includes(v.type)&&v.item.length>0&&v.item.length<=100&&Number.isInteger(v.amount)&&v.amount>0&&v.amount<=1000000000&&v.note.length<=500}
+// A committed transaction and the live list can arrive in either order.
+let financeFeedback=null,financeWaiter=null,financeOriginal=null;
+function financeDraftDirty(){
+ if(!financeDraft)return false;
+ const base=financeOriginal||financeBlank();
+ return ['date','type','item','amount','note'].some(k=>String(base[k]??'')!==String(financeDraft[k]??''));
+}
+function financeDiscard(){
+ if(financeDraftDirty()&&!confirm('收支尚未儲存，確定放棄這次輸入嗎？'))return false;
+ if(!receiptLeave())return false;
+ financeEditId='';financeExpected=financeDraft=financeOriginal=financeFeedback=null;
+ return true;
+}
+function financeMatches(id,v){
+ return financeStatus==='已同步雲端經費'&&financeRows.some(r=>r.id===id&&
+  ['date','type','item','amount','note'].every(k=>(r[k]??'')===v[k]));
+}
+function financeWaitForRow(id,v,session){
+ if(financeMatches(id,v))return Promise.resolve(true);
+ return new Promise(resolve=>{
+  const finish=ok=>{clearTimeout(timer);if(financeWaiter===check)financeWaiter=null;resolve(ok)};
+  const check=()=>{
+   if(session!==receiptSession)finish(false);
+   else if(financeMatches(id,v))finish(true);
+  };
+  const timer=setTimeout(()=>finish(false),8000);
+  financeWaiter=check;
+ });
+}
+function financeResult(){
+ const result=financeFeedback;
+ if(!result)return '';
+ const {id,v}=result;
+ const state=!id?'未確認儲存':financeMatches(id,v)?'已儲存並同步':financeBusy||financeStatus!=='已同步雲端經費'?'已儲存，等待明細同步':'已送出，請核對最新明細';
+ return `<div id="tmFinanceResult" class="tmNotice ${!id?'tmWarn':''}" role="status">
+ <strong>${state}</strong>
+ <div>${E(v.date)}　${E(v.item)} · ${v.type==='income'?'收入':'支出'} NT$ ${financeMoney(v.amount)}</div>
+ ${!id?`<p>${E(result.message)}。輸入內容已保留，請先核對收支明細，避免重複記帳。</p>`:
+ `<button type="button" class="trLink" onclick="financeLocate()">查看這筆明細</button>`}
+ </div>`;
+}
+function financeLocate(){
+ const id=financeFeedback?.id,r=financeRows.find(x=>x.id===id);
+ if(!r||financeStatus!=='已同步雲端經費')return alert('這筆紀錄尚未出現在雲端明細，請先等候同步，避免重複記帳。');
+ if(financePeriod&&!r.date.startsWith(financePeriod)){financePeriod=r.date.slice(0,7);render()}
+ const row=[...document.querySelectorAll('#main .tmEntries [data-id]')].find(el=>el.dataset.id===id)?.closest('tr');
+ if(row){row.classList.add('tmLocated');row.scrollIntoView({block:'center'})}
+}
 async function financeSave(f){
  if(!admin||receiptDisabled()||!window.financeAPI||financeStatus!=='已同步雲端經費')return;
  const d=Object.fromEntries(new FormData(f)),v={date:d.date,type:d.type,item:d.item.trim(),amount:Number(d.amount),note:d.note.trim()};
@@ -1394,30 +1525,41 @@ async function financeSave(f){
  if(attachmentSelected&&receiptQueue.length)return alert('請先上傳或移除明細中的待傳檔案。');
  const upload=receiptQueue.length>0,session=receiptSession;
  if(upload&&!receiptReady())return alert('請等待附件連線，或移除待傳檔案後先儲存收支。');
- let id;
- financeBusy=true;render();
+ let id,matched=false;
+ financeDraft=d;financeFeedback=null;financeBusy=true;render();
  try{
   id=await window.financeAPI.save(financeEditId,financeExpected,v);
   if(session!==receiptSession)return;
-  financeDraft=financeBlank();financeEditId='';financeExpected=null;
-  if(upload){attachmentSelected=id;receiptNotice='收支已儲存，等待同步後可補傳，無須重新記帳。'}
-  else alert('經費紀錄已儲存');
- }catch(e){if(session===receiptSession)alert('未確認儲存：'+e.message)}
- finally{if(session===receiptSession){financeBusy=false;receiptRender()}}
- if(id&&upload&&session===receiptSession){
-  tmFocusEditor('attachmentCard');
-  if(receiptReady()&&financeRows.some(r=>r.id===id))await attachmentUpload(true);
+  financeFeedback={id,v};financeDraft=financeBlank();financeEditId='';financeExpected=financeOriginal=null;
+  if(financePeriod)financePeriod=v.date.slice(0,7);
+  attachmentSelected=upload?id:'';
+  receiptNotice=upload?'收支已儲存，正在等候明細同步，請勿重複記帳。':'';
+  if(upload||!financeMatches(id,v)){
+   receiptRender();tmFocusEditor(upload?'attachmentCard':'tmFinanceResult');
+   matched=await financeWaitForRow(id,v,session);
+   if(session!==receiptSession)return;
+   if(upload&&(!matched||!receiptReady()))receiptNotice='收支已儲存。請等候同步，核對這筆明細後按「上傳至 Google Drive」，無須重新記帳。';
+  }
+ }catch(e){
+  if(session===receiptSession&&!id)financeFeedback={v,message:e.message||'未收到雲端回覆'};
+ }finally{
+  if(session===receiptSession){financeBusy=false;receiptRender()}
  }
+ if(session!==receiptSession)return;
+ if(id&&upload){
+  tmFocusEditor('attachmentCard');
+  if(matched&&receiptReady()&&financeMatches(id,v))await attachmentUpload(true);
+ }else tmFocusEditor('tmFinanceResult');
 }
-async function financeDelete(id){if(!superAdmin||receiptDisabled()||!window.financeAPI)return;if(receiptQueue.length)return alert('請先處理待上傳附件');if(attachmentStatus!=='已同步附件')return alert('請先發布附件規則 並同步附件，避免誤刪已連結憑證的收支');if(attachmentRows.some(x=>x.financeId===id))return alert('此筆仍有附件，請先解除連結；Google Drive 原始檔將保留');let r=financeRows.find(x=>x.id===id);if(!r||!confirm('確定刪除「'+r.item+'」NT$ '+financeMoney(r.amount)+'？'))return;financeBusy=true;render();try{await window.financeAPI.remove(id,r.updatedAt?.toMillis?.());if(attachmentSelected===id)attachmentSelected='';if(financeEditId===id){financeDraft=financeBlank();financeEditId='';financeExpected=null}}catch(e){alert('未確認刪除：'+e.message)}finally{financeBusy=false;if(page==='經費管理')render()}}
+async function financeDelete(id){if(!superAdmin||receiptDisabled()||!window.financeAPI)return;if(receiptQueue.length)return alert('請先處理待上傳附件');if(attachmentStatus!=='已同步附件')return alert('請先發布附件規則 並同步附件，避免誤刪已連結憑證的收支');if(attachmentRows.some(x=>x.financeId===id))return alert('此筆仍有附件，請先解除連結；Google Drive 原始檔將保留');let r=financeRows.find(x=>x.id===id);if(financeEditId===id&&financeDraftDirty())return alert('這筆收支尚在編輯，請先儲存或取消編輯。');if(!r||!confirm('確定刪除「'+r.item+'」NT$ '+financeMoney(r.amount)+'？'))return;financeBusy=true;render();try{await window.financeAPI.remove(id,r.updatedAt?.toMillis?.());if(attachmentSelected===id)attachmentSelected='';if(financeFeedback?.id===id)financeFeedback=null;if(financeEditId===id){financeOriginal=null;financeDraft=financeBlank();financeEditId='';financeExpected=null}}catch(e){alert('未確認刪除：'+e.message)}finally{financeBusy=false;if(page==='經費管理')render()}}
 async function financeCopyRules(){if(!superAdmin)return;if(await copyTextSafe(financeRules))alert('已複製經費 Rules');else prompt('請複製規則',financeRules)}
 function financeExport(){if(!admin||financeStatus!=='已同步雲端經費')return;let rows=financeFiltered(),t=financeTotals(rows),lines=[['日期','類型','項目','收入','支出','備註'],...rows.map(r=>[r.date,r.type==='income'?'收入':'支出',r.item,r.type==='income'?r.amount:0,r.type==='expense'?r.amount:0,r.note]),['','','合計',t.income,t.expense,''],['','','收支淨額',t.balance,'','']];let esc=v=>{let x=String(v??'');if(typeof v==='string'&&/^[=+@\-\t\r]/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"'};let csv=lines.map(r=>r.map(esc).join(',')).join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));a.download='TAINAN_MEDIA_經費_'+(financePeriod||'全部')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 
 const fullRules413="rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    function isSuperAdmin() {\n      return request.auth != null && request.auth.uid == 'o8YPI4OPXnYeGJTOy8Hb5WS0UAf2';\n    }\n    function isAdmin() {\n      return request.auth != null && request.auth.uid in [\n        'o8YPI4OPXnYeGJTOy8Hb5WS0UAf2',\n        'J3I1L6KUnAhBp32Q6BwgcVr8TWE2',\n        'pXmc7YwSJcPNLctxISl2VeCbb8f2',\n        'B9IsQpfuNvWmWoFLgHMYkQkaMzE2'\n      ];\n    }\n    function publicKind(k) {\n      return k in ['logo','players','games','stats','stories','storyPhoto','league','totals'];\n    }\n    match /publicData/{id} {\n      allow read: if isAdmin() || publicKind(resource.data.kind);\n      allow create, update: if isAdmin() && publicKind(request.resource.data.kind) && !id.matches('^attendance_.*$');\n      allow delete: if isAdmin() && (publicKind(resource.data.kind) ||\n        (isSuperAdmin() && resource.data.kind == 'attendance'));\n    }\n    match /adminAudit/{id} {\n      allow read: if isSuperAdmin();\n      allow create: if isAdmin() &&\n        request.resource.data.keys().hasOnly(['uid','name','at','action','target']) &&\n        request.resource.data.uid == request.auth.uid &&\n        request.resource.data.at == request.time &&\n        request.resource.data.action in ['新增','修改','刪除'] &&\n        request.resource.data.target is string &&\n        ((isSuperAdmin() && request.resource.data.name == '楊昆翰') ||\n        (request.auth.uid == 'J3I1L6KUnAhBp32Q6BwgcVr8TWE2' && request.resource.data.name == '黃俊瑋') ||\n        (request.auth.uid == 'pXmc7YwSJcPNLctxISl2VeCbb8f2' && request.resource.data.name == '黃翊軒') ||\n        (request.auth.uid == 'B9IsQpfuNvWmWoFLgHMYkQkaMzE2' && request.resource.data.name == '崇光'));\n      allow update, delete: if false;\n    }\n    match /siteMetrics/visits {\n      allow read: if true;\n      allow create: if request.resource.data.keys().hasOnly(['count']) && request.resource.data.count == 1;\n      allow update: if request.resource.data.keys().hasOnly(['count']) && request.resource.data.count == resource.data.count + 1;\n      allow delete: if false;\n    }\n    function tmRegToken(code) {\n      return code.matches('^[0-9a-f]{32}$') &&\n        get(/databases/$(database)/documents/tmRegTokens/$(code)).data.enabled == true;\n    }\n    function tmRegOpen(day) {\n      return get(/databases/$(database)/documents/tmRegDays/$(day)).data.open == true &&\n        request.time < get(/databases/$(database)/documents/tmRegDays/$(day)).data.closesAt;\n    }\n    match /tmRegTokens/{code} {\n      allow get: if isAdmin() || (code.matches('^[0-9a-f]{32}$') && resource.data.enabled == true);\n      allow list, create, update, delete: if isAdmin();\n    }\n    match /tmRegDays/{day} {\n      allow get, list: if true;\n      allow create, update, delete: if isAdmin();\n      match /plans/{gameId} {\n        allow read, write: if isAdmin();\n      }\n      match /responses/{code} {\n        allow get: if isAdmin() || tmRegToken(code);\n        allow list, delete: if isAdmin();\n        allow create, update: if tmRegToken(code) && tmRegOpen(day) &&\n          request.resource.data.keys().hasOnly(['pid','a','b','pos','reserve','updatedAt']) &&\n          request.resource.data.pid == get(/databases/$(database)/documents/tmRegTokens/$(code)).data.pid &&\n          request.resource.data.a in ['yes','no','maybe'] &&\n          request.resource.data.b in ['yes','no','maybe'] &&\n          request.resource.data.pos in ['', 'P','C','1B','2B','3B','SS','FH','LF','LCF','RCF','RF','EP'] &&\n          request.resource.data.reserve is bool &&\n          request.resource.data.updatedAt == request.time;\n      }\n    }\n\n// V4.12.0 球隊經費管理\n    match /teamFinance/{id} {\n      function validFinance() {\n        let d = request.resource.data;\n        return d.keys().hasOnly(['date','type','item','amount','note','createdAt','createdBy','updatedAt','updatedBy']) &&\n          d.keys().hasAll(['date','type','item','amount','note','createdAt','createdBy','updatedAt','updatedBy']) &&\n          d.date is string && d.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&\n          d.type in ['income','expense'] &&\n          d.item is string && d.item.size() > 0 && d.item.size() <= 100 &&\n          d.amount is int && d.amount > 0 && d.amount <= 1000000000 &&\n          d.note is string && d.note.size() <= 500 &&\n          d.updatedBy == request.auth.uid && d.updatedAt == request.time;\n      }\n      allow read: if isAdmin();\n      allow create: if isAdmin() && validFinance() &&\n        request.resource.data.createdBy == request.auth.uid &&\n        request.resource.data.createdAt == request.time;\n      allow update: if isAdmin() && validFinance() &&\n        request.resource.data.createdBy == resource.data.createdBy &&\n        request.resource.data.createdAt == resource.data.createdAt;\n      allow delete: if isSuperAdmin();\n    }\n    // V4.13.0 出勤專屬資料\n    match /teamAttendance/{id} {\n      allow read: if isAdmin();\n      allow create, update: if isAdmin() &&\n        request.resource.data.keys().hasOnly(['kind','value']) &&\n        request.resource.data.kind == 'attendance' &&\n        request.resource.data.value is map &&\n        request.resource.data.value.id is string &&\n        request.resource.data.value.id.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&\n        id == 'attendance_' + request.resource.data.value.id &&\n        request.resource.data.value.rows is list;\n      allow delete: if isSuperAdmin();\n    }\n    // V4.13.0 年度球員繳費對帳\n    match /teamDues/{id} {\n      function validDues() {\n        let d = request.resource.data;\n        return d.keys().hasOnly(['year','pid','expected','paid','note','updatedAt','updatedBy']) &&\n          d.keys().hasAll(['year','pid','expected','paid','note','updatedAt','updatedBy']) &&\n          d.year is string && d.year.matches('^[0-9]{4}$') &&\n          d.pid is string && d.pid.size() > 0 && d.pid.size() <= 100 &&\n          id == d.year + '_' + d.pid &&\n          d.expected is int && d.expected >= 0 && d.expected <= 1000000000 &&\n          d.paid is int && d.paid >= 0 && d.paid <= 1000000000 &&\n          d.note is string && d.note.size() <= 500 &&\n          d.updatedBy == request.auth.uid && d.updatedAt == request.time;\n      }\n      allow read: if isAdmin();\n      allow create, update: if isAdmin() && validDues();\n      allow delete: if isSuperAdmin();\n    }\n    // V6.5.0 憑證管理設定（僅最高管理員可設定）\n    match /teamFinanceSettings/drive {\n      allow read: if isAdmin();\n      allow create, update: if isSuperAdmin() &&\n        request.resource.data.keys().hasOnly(['uploadUrl','updatedAt']) &&\n        request.resource.data.uploadUrl is string &&\n        request.resource.data.uploadUrl.matches('^https://script[.]google[.]com/macros/s/[A-Za-z0-9_-]+/exec$') &&\n        request.resource.data.updatedAt == request.time;\n      allow delete: if isSuperAdmin();\n    }\n    // V6.5.0 經費附件（只有檔案索引，不存放憑證內容）\n    match /teamFinanceAttachments/{id} {\n      allow read: if isAdmin();\n      allow create: if isAdmin() &&\n        request.resource.data.keys().hasOnly(['financeId','fileId','name','mime','size','createdBy','createdAt']) &&\n        request.resource.data.keys().hasAll(['financeId','fileId','name','mime','size','createdBy','createdAt']) &&\n        request.resource.data.financeId is string &&\n        request.resource.data.financeId.matches('^[A-Za-z0-9_-]{1,100}$') &&\n        exists(/databases/$(database)/documents/teamFinance/$(request.resource.data.financeId)) &&\n        request.resource.data.fileId is string && request.resource.data.fileId.matches('^[A-Za-z0-9_-]{1,200}$') &&\n        request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 250 &&\n        request.resource.data.mime in ['image/jpeg','image/png','application/pdf'] &&\n        request.resource.data.size is int && request.resource.data.size > 0 && request.resource.data.size <= 5242880 &&\n        request.resource.data.createdBy == request.auth.uid &&\n        request.resource.data.createdAt == request.time;\n      allow update: if false;\n      allow delete: if isSuperAdmin();\n    }\n  }\n}\n";
 let privateStatus='尚未連線',legacyCount=0,migrationBusy=false,duesRows=[],duesStatus='尚未連線',duesYear='',duesDraft=null,duesBusy=false,annualYear='';
 function duesReset(){tmFeeDraft=null;tmFeeNotice='';duesRows=[];duesStatus='尚未連線';duesYear='';duesDraft=null;duesBusy=false;annualYear='';privateStatus='尚未連線';legacyCount=0;migrationBusy=false}
-window.cloudAttendanceStatus=(status,count)=>{privateStatus=status;legacyCount=count;if(admin&&['管理儀表板','出勤管理'].includes(page))render()};
-window.cloudDues=(rows,status)=>{duesRows=rows;duesStatus=status;if(admin&&['球員繳費管理','管理儀表板'].includes(page))render()};
+window.cloudAttendanceStatus=(status,count)=>{privateStatus=status;legacyCount=count;if(page==='出勤管理'&&window.attendanceWritable?.()&&tmEditorDirty())return;if(admin&&['管理儀表板','出勤管理'].includes(page))render()};
+window.cloudDues=(rows,status)=>{duesRows=rows;duesStatus=status;if(admin&&['球員繳費管理','管理儀表板'].includes(page))tmSyncView()};
 async function copyRules413(){if(!superAdmin)return;if(await copyTextSafe(fullRules413))alert('已複製 V6.5.0 完整 Rules');else prompt('請複製完整版 Rules',fullRules413)}
 function attendanceMigrationView(){if(!admin)return panel('權限不足','僅管理員可查看');return panel('出勤資料權限與遷移','<p role="status">'+E(privateStatus)+'</p><p>出勤資料將移至管理員專屬集合，舊資料會在確認內容一致後以同一交易搬移，不會覆蓋不同內容。'+(legacyCount?' 尚有 '+legacyCount+' 筆舊紀錄':'')+'</p>'+(superAdmin?'<div class="regActions"><button onclick="copyRules413()">複製 V6.5.0 完整 Rules</button><a href="https://console.firebase.google.com/project/tainan-media/firestore/rules" target="_blank" rel="noopener noreferrer">開啟 Firebase Rules</a><button onclick="migrateAttendance()" '+(migrationBusy||!legacyCount||!window.attendanceReadable?.()?'disabled':'')+'>遷移舊出勤紀錄</button></div><p class="muted">先更新至 V4.13.0，再將完整 Rules 貼至 Firebase 並發布，重新整理後執行遷移。所有管理員須使用新版，舊版公開資料查詢將不再適用</p>':'<p>請聯絡最高管理員完成權限設定</p>'))}
 async function migrateAttendance(){if(!superAdmin||migrationBusy||!window.attendanceMigrate||!window.attendanceReadable?.())return;if(!confirm('將 '+legacyCount+' 筆舊出勤資料搬移至管理員專屬集合？如有不同內容將停止，不會覆蓋'))return;migrationBusy=true;render();try{let n=await window.attendanceMigrate();alert('已確認搬移 '+n+' 筆出勤紀錄，請等待雲端同步')}catch(e){alert('未完成遷移：'+e.message)}finally{migrationBusy=false;render()}}
@@ -1445,12 +1587,12 @@ function tmFeeStart(){
  if(!tmFeeReady()||duesBusy||duesDraft||tmFeeDraft)return;
  const players=tmFeeMissing(duesYear);
  if(!players.length)return;
- tmFeeDraft={year:duesYear,ids:new Set(players.map(p=>p.id)),expected:'2700',paid:'0',note:'',review:null};
+ tmFeeDraft={year:duesYear,ids:new Set(players.map(p=>p.id)),expected:'1500',paid:'0',note:'',review:null};
  tmFeeNotice='';render();tmFocusEditor('tmFeeBatch');
 }
 function tmFeeClose(){
- if(duesBusy)return;
- tmFeeDraft=null;tmFeeNotice='';render();$('tmFeeStart')?.focus({preventScroll:true})
+ if(!tmLeaveDues())return;
+ render();$('tmFeeStart')?.focus({preventScroll:true})
 }
 function tmFeePlan(b){
  const ids=tmFeeMissing(b.year).filter(p=>b.ids.has(p.id)).map(p=>p.id);
@@ -1531,7 +1673,7 @@ function tmFeeBatchView(){
  <div class="tmFeeAmounts"><label>每人應繳（元）<input type="number" id="tmFeeExpected" inputmode="numeric" required min="0" step="1" max="1000000000" value="${E(b.expected)}" oninput="tmFeeDraft.expected=this.value;tmFeeRefresh()"></label>
  <label>每人已繳（元）<input type="number" id="tmFeePaid" inputmode="numeric" required min="0" step="1" max="1000000000" value="${E(b.paid)}" oninput="tmFeeDraft.paid=this.value;tmFeeRefresh()"></label></div>
  <button type="button" class="tmSoft" onclick="$('tmFeePaid').value=tmFeeDraft.paid=tmFeeDraft.expected;tmFeeRefresh()">已繳帶入應繳全額</button>
- <label class="tmFeeMemo">共同備註（選填）<input type="text" maxlength="500" value="${E(b.note)}" oninput="tmFeeDraft.note=this.value"></label>
+ <label class="tmFeeMemo">共同備註（選填）<input id="tmFeeNote" type="text" maxlength="500" value="${E(b.note)}" oninput="tmFeeDraft.note=this.value"></label>
  <div class="regActions"><button type="button" class="tmSoft" onclick="tmFeePickAll(true)">全選未設定</button><button type="button" class="tmSoft" onclick="tmFeePickAll(false)">取消全選</button></div>
  <div class="tmFeePeople" id="tmFeePeople">${people||'<p>本年度所有球員都已設定。</p>'}</div>
  <p class="tmFeeTally" id="tmFeeTally" aria-live="polite">${E(summary)}</p>
@@ -1556,23 +1698,26 @@ function duesView(){
  <button class="tmSoft" onclick="duesExport()" ${!ready||duesBusy?'disabled':''}>匯出繳費 CSV</button></div>
  ${tmFeeNotice?`<p role="status" class="tmFeeTally" id="tmFeeNotice">${E(tmFeeNotice)}</p>`:''}`);
  if(tmFeeDraft)return head+tmFeeBatchView();
+ if(!ready&&!f)return head+panel('繳費明細','<p>同步完成後才會顯示各球員的繳費狀態。</p>');
  const form=f?panel('編輯 · '+E(reportPlayer(f.pid)),`<form id="tmDuesEdit" onsubmit="event.preventDefault();duesSave(this)"><div class="regActions">
  <label>年度應繳<input type="number" inputmode="numeric" min="0" max="1000000000" step="1" required name="expected" value="${E(f.expected)}" oninput="duesDraft.expected=this.value"></label>
  <label>年度已繳<input type="number" inputmode="numeric" min="0" max="1000000000" step="1" required name="paid" value="${E(f.paid)}" oninput="duesDraft.paid=this.value"></label></div>
  <label>備註<textarea name="note" maxlength="500" oninput="duesDraft.note=this.value">${E(f.note)}</textarea></label>
- <button ${!ready||duesBusy?'disabled':''}>儲存</button> <button type="button" onclick="duesDraft=null;render()" ${duesBusy?'disabled':''}>取消</button></form>`):'';
+ <button ${!ready||duesBusy?'disabled':''}>儲存</button> <button type="button" onclick="if(tmLeaveDues())render()" ${duesBusy?'disabled':''}>取消</button></form>`):'';
  return head+form+panel('繳費明細',tmEntryTable(['球員','應繳','已繳','未繳','狀態','備註','操作'],[...ids].map(pid=>{
   const r=byId.get(pid);
   return [E(reportPlayer(pid)),r?financeMoney(r.expected):'—',r?financeMoney(r.paid):'—',r?financeMoney(Math.max(0,r.expected-r.paid)):'—',!r?'未設定':r.paid>r.expected?'溢繳':r.paid===r.expected?'已結清':r.paid?'部分繳納':'未繳',E(r?.note||''),`<button data-pid="${E(pid)}" onclick="duesEdit(this.dataset.pid)" ${!ready||duesBusy?'disabled':''}>編輯</button>`]
  })))
 }
-function duesEdit(pid){if(!admin||duesBusy||tmFeeDraft)return;tmFeeNotice='';let r=duesRows.find(x=>x.year===duesYear&&x.pid===pid);duesDraft={pid,expected:r?.expected??0,paid:r?.paid??0,note:r?.note||'',stamp:r?.updatedAt?.toMillis?.()??null};render();tmFocusEditor('tmDuesEdit')}
+function duesEdit(pid){if(!admin||duesBusy||tmFeeDraft)return;if(duesDraft?.pid===pid){tmFocusEditor('tmDuesEdit');return}if(!tmLeaveDues())return;let r=duesRows.find(x=>x.year===duesYear&&x.pid===pid);duesDraft={pid,expected:r?.expected??0,paid:r?.paid??0,note:r?.note||'',stamp:r?.updatedAt?.toMillis?.()??null};duesDraft.original={...duesDraft};render();tmFocusEditor('tmDuesEdit')}
 function duesValid(v){return /^\d{4}$/.test(v.year)&&typeof v.pid==='string'&&v.pid.length>0&&v.pid.length<=100&&[v.expected,v.paid].every(n=>Number.isInteger(n)&&n>=0&&n<=1000000000)&&typeof v.note==='string'&&v.note.length<=500}
 async function duesSave(f){if(!admin||!duesDraft||duesBusy||!window.duesAPI||duesStatus!=='已同步雲端繳費')return;let d=Object.fromEntries(new FormData(f)),v={year:duesYear,pid:duesDraft.pid,expected:Number(d.expected),paid:Number(d.paid),note:d.note.trim()},stamp=duesDraft.stamp;if(!duesValid(v))return alert('請檢查應繳、已繳與備註');duesBusy=true;render();try{await window.duesAPI.save(v,stamp);duesDraft=null;alert('已儲存繳費紀錄')}catch(e){alert('未確認儲存：'+e.message)}finally{duesBusy=false;if(page==='球員繳費管理')render()}}
 function csv413(lines,name){let esc=v=>{let x=String(v??'');if(typeof v==='string'&&/^[=+@\-\t\r]/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"'};let csv=lines.map(r=>r.map(esc).join(',')).join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function duesExport(){if(!admin||duesStatus!=='已同步雲端繳費')return;let rows=duesRows.filter(r=>r.year===duesYear),t=duesSummary(duesYear);csv413([['年度','球員','應繳','已繳','未繳','溢繳','備註'],...rows.map(r=>[r.year,reportPlayer(r.pid),r.expected,r.paid,Math.max(0,r.expected-r.paid),Math.max(0,r.paid-r.expected),r.note]),['','合計',t.expected,t.paid,t.unpaid,t.over,'']], 'TAINAN_MEDIA_繳費_'+duesYear+'.csv')}
 function annualRows(year){let opening=financeTotals(financeRows.filter(r=>r.date.slice(0,4)<year)).balance,run=opening;let months=Array.from({length:12},(_,i)=>{let m=year+'-'+String(i+1).padStart(2,'0'),t=financeTotals(financeRows.filter(r=>r.date.startsWith(m)));run+=t.balance;return {month:m,...t,running:run}});return {opening,months,total:financeTotals(financeRows.filter(r=>r.date.startsWith(year+'-'))),closing:run}}
-function annualFinanceView(){if(!admin)return panel('權限不足','僅管理員可查看');annualYear||=regToday().slice(0,4);let a=annualRows(annualYear),years=[...new Set([annualYear,regToday().slice(0,4),...financeRows.map(r=>r.date.slice(0,4))])].sort().reverse(),max=Math.max(1,...a.months.flatMap(r=>[r.income,r.expense]));
+function annualFinanceView(){if(!admin)return panel('權限不足','僅管理員可查看');
+ if(financeStatus!=='已同步雲端經費')return `<button onclick="go('管理員')">返回管理員後台</button>`+panel('年度經費報表',`<p role="status">${E(financeStatus)}</p><p>同步完成後才會顯示年度金額及月報。</p>`);
+ annualYear||=regToday().slice(0,4);let a=annualRows(annualYear),years=[...new Set([annualYear,regToday().slice(0,4),...financeRows.map(r=>r.date.slice(0,4))])].sort().reverse(),max=Math.max(1,...a.months.flatMap(r=>[r.income,r.expense]));
  return '<button onclick="go(\'管理員\')">返回管理員後台</button>'+panel('年度經費報表','<p role="status">'+E(financeStatus)+'</p><label>年度<select onchange="annualYear=this.value;render()">'+years.map(y=>'<option '+(annualYear===y?'selected':'')+'>'+E(y)+'</option>').join('')+'</select></label><div class="metrics">'+[['期初結餘',a.opening],['年度收入',a.total.income],['年度支出',a.total.expense],['期末結餘',a.closing]].map(([k,v])=>'<div class="metric"><b>'+financeMoney(v)+'</b>'+k+'</div>').join('')+'</div><button onclick="annualExport()" '+(financeStatus==='已同步雲端經費'?'':'disabled')+'>匯出年度報表 CSV</button><p class="muted">期初結餘以帳本內歷年累計收支計算；未登錄的歷史餘額不計入</p>')+panel('每月收入與支出','<p><span style="color:#216e4d">■ 收入</span>　<span style="color:#a63439">■ 支出</span></p>'+a.months.map(r=>'<div class="annualBar"><strong>'+r.month.slice(5)+'月</strong><div><div class="annualTrack"><i style="width:'+100*r.income/max+'%;background:#216e4d"></i></div><div class="annualTrack"><i style="width:'+100*r.expense/max+'%;background:#a63439"></i></div></div><small>'+financeMoney(r.income)+' / '+financeMoney(r.expense)+'</small></div>').join(''))+panel('月報明細',table(['月份','收入','支出','收支淨額','累計結餘'],a.months.map(r=>[E(r.month),financeMoney(r.income),financeMoney(r.expense),financeMoney(r.balance),financeMoney(r.running)])))}
 function annualExport(){if(!admin||financeStatus!=='已同步雲端經費')return;let a=annualRows(annualYear);csv413([['月份','收入','支出','收支淨額','累計結餘'],['期初','','','',a.opening],...a.months.map(r=>[r.month,r.income,r.expense,r.balance,r.running]),['年度合計',a.total.income,a.total.expense,a.total.balance,a.closing]],'TAINAN_MEDIA_年度經費_'+annualYear+'.csv')}
 
@@ -1716,10 +1861,50 @@ function tmEntryTable(headers,rows){
  if(!rows.length)return '<p class="muted">尚無資料</p>';
  return `<table class="tmEntries"><thead><tr>${headers.map(h=>`<th scope="col">${E(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map((val,i)=>`<td data-label="${E(headers[i])}">${val}</td>`).join('')}</tr>`).join('')}</tbody></table>`
 }
-function upload(el,id){if(!tmDeskEdit())return;let f=el.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{let im=new Image();im.onload=()=>{if(!tmDeskEdit()||id&&!D.players.some(p=>p.id===id))return;let c=document.createElement('canvas'),scale=Math.min(1,500/Math.max(im.width,im.height));c.width=im.width*scale;c.height=im.height*scale;c.getContext('2d').drawImage(im,0,0,c.width,c.height);let url=c.toDataURL('image/webp',.8);if(id)D.players.find(p=>p.id===id).photo=url;else D.logo=url;save();render()};im.src=r.result};r.readAsDataURL(f)}function removePhoto(id){if(!tmDeskEdit())return;D.players.find(p=>p.id===id).photo='';save();render()}function editPlayer(id){let p=D.players.find(p=>p.id===id)||{};$('main').innerHTML=panel('球員資料',`<form class="tmForm" data-id="${E(id)}" onsubmit="event.preventDefault();storePlayer(this,this.dataset.id)">${[['name','姓名'],['no','背號'],['p1','第一守備'],['p2','第二守備'],['p3','第三守備'],['hand','打擊慣用手（左／右）']].map(([k,n])=>`<label>${n}<input name="${k}" value="${E(p[k])}" ${['name','no'].includes(k)?'required':''}></label>`).join('')}<button>儲存</button></form><button onclick="render()">返回</button>`)}function storePlayer(f,id){if(!tmDeskEdit())return;let v=Object.fromEntries(new FormData(f));if(D.players.some(p=>p.no===v.no&&p.id!==id))return alert('背號重複');let p=D.players.find(p=>p.id===id);if(p)Object.assign(p,v);else D.players.push({...v,id:crypto.randomUUID(),photo:''});save();render()}function editGame(id){let g=D.games.find(g=>g.id===id)||{season};$('main').innerHTML=panel('賽程資料',`<form class="tmForm" data-id="${E(id)}" onsubmit="event.preventDefault();storeGame(this,this.dataset.id)">${[['date','日期','date'],['time','時間','time'],['opp','對手','text'],['season','賽季','text'],['us','我方得分','number'],['them','對方得分','number']].map(([k,n,t])=>`<label>${n}<input type="${t}" name="${k}" ${t==='number'?'inputmode="numeric" min="0"':''} value="${E(g[k])}" ${['date','opp','season'].includes(k)?'required':''}></label>`).join('')}${replayField(g)}<button>儲存</button></form><button onclick="render()">返回</button>`)}function manualGameAllowed(g){if(!g)return false;if(g.live&&!g.live.finished){alert('本場正在即時記錄，請先結算或取消，不可同時手動修改');return false}return true}
-function storeGame(f,id){if(!tmDeskEdit())return;if(!admin)return;let v=Object.fromEntries(new FormData(f));try{v.replayIds=replayParse(v.replayUrls);delete v.replayUrls}catch(e){return alert(e.message)}if((v.us==='')!==(v.them===''))return alert('請同時填寫比分');v.us=v.us===''?null:+v.us;v.them=v.them===''?null:+v.them;let g=D.games.find(g=>g.id===id);if(g&&!manualGameAllowed(g))return;if([v.us,v.them].some(n=>n!==null&&(!Number.isInteger(n)||n<0)))return alert('比分須為非負整數');if(v.time&&D.games.some(x=>x.id!==id&&x.date===v.date&&x.time===v.time))return alert('同一日期與時間已有賽程，請先確認避免重複');if(g?.live?.finished&&(v.us==null||v.them==null))return alert('已結算即時賽事不可單獨清空比分，請由最高管理員使用清空單場');if(g?.live?.finished&&['date','time','season'].some(k=>v[k]!==g[k]))return alert('已結算即時賽事若需更改日期、時間或賽季，請先備份並人工核對出勤');if(g)Object.assign(g,v);else D.games.push({...v,id:crypto.randomUUID()});save();render()}
+function upload(el,id){if(!tmDeskEdit())return;let f=el.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{let im=new Image();im.onload=()=>{if(!tmDeskEdit()||id&&!D.players.some(p=>p.id===id))return;let c=document.createElement('canvas'),scale=Math.min(1,500/Math.max(im.width,im.height));c.width=im.width*scale;c.height=im.height*scale;c.getContext('2d').drawImage(im,0,0,c.width,c.height);let url=c.toDataURL('image/webp',.8);if(id)D.players.find(p=>p.id===id).photo=url;else D.logo=url;save();render()};im.src=r.result};r.readAsDataURL(f)}function removePhoto(id){if(!tmDeskEdit())return;D.players.find(p=>p.id===id).photo='';save();render()}function editPlayer(id){let p=D.players.find(p=>p.id===id)||{};$('main').innerHTML=panel('球員資料',`<form class="tmForm" data-kind="players" data-id="${E(id)}" onsubmit="event.preventDefault();storePlayer(this,this.dataset.id)">${[['name','姓名'],['no','背號'],['p1','第一守備'],['p2','第二守備'],['p3','第三守備'],['hand','打擊慣用手（左／右）']].map(([k,n])=>`<label>${n}<input name="${k}" value="${E(p[k])}" ${['name','no'].includes(k)?'required':''}></label>`).join('')}<button>儲存</button></form><button onclick="if(tmDiscardEdits())render()">返回</button>`)}function storePlayer(f,id){if(!tmEditorCurrent()||!tmDeskEdit())return;let v=Object.fromEntries(new FormData(f));if(D.players.some(p=>p.no===v.no&&p.id!==id))return alert('背號重複');let p=D.players.find(p=>p.id===id);if(p)Object.assign(p,v);else D.players.push({...v,id:crypto.randomUUID(),photo:''});save();render()}function editGame(id){let g=D.games.find(g=>g.id===id)||{season};$('main').innerHTML=panel('賽程資料',`<form class="tmForm" data-kind="games" data-id="${E(id)}" onsubmit="event.preventDefault();storeGame(this,this.dataset.id)">${[['date','日期','date'],['time','時間','time'],['opp','對手','text'],['season','賽季','text'],['us','我方得分','number'],['them','對方得分','number']].map(([k,n,t])=>`<label>${n}<input type="${t}" name="${k}" ${t==='number'?'inputmode="numeric" min="0"':''} value="${E(g[k])}" ${['date','opp','season'].includes(k)?'required':''}></label>`).join('')}${replayField(g)}<button>儲存</button></form><button onclick="if(tmDiscardEdits())render()">返回</button>`)}function manualGameAllowed(g){if(!g)return false;if(g.live&&!g.live.finished){alert('本場正在即時記錄，請先結算或取消，不可同時手動修改');return false}return true}
+function storeGame(f,id){if(!tmEditorCurrent()||!tmDeskEdit())return;if(!admin)return;let v=Object.fromEntries(new FormData(f));try{v.replayIds=replayParse(v.replayUrls);delete v.replayUrls}catch(e){return alert(e.message)}if((v.us==='')!==(v.them===''))return alert('請同時填寫比分');v.us=v.us===''?null:+v.us;v.them=v.them===''?null:+v.them;let g=D.games.find(g=>g.id===id);if(g&&!manualGameAllowed(g))return;
+ if(g?.inningScores&&!g.live&&(g.us!==v.us||g.them!==v.them)){
+  try{
+   if(v.us===null||v.them===null)throw Error('仍有逐局比分');
+   tmReadInnings(g.inningScores,v);
+  }catch{return alert('新比分與逐局紀錄不符。請到「整批登錄」修正逐局得分，再一併確認總分。')}
+ }
+ if([v.us,v.them].some(n=>n!==null&&(!Number.isInteger(n)||n<0)))return alert('比分須為非負整數');if(v.time&&D.games.some(x=>x.id!==id&&x.date===v.date&&x.time===v.time))return alert('同一日期與時間已有賽程，請先確認避免重複');if(g?.live?.finished&&(v.us==null||v.them==null))return alert('已結算即時賽事不可單獨清空比分，請由最高管理員使用清空單場');if(g?.live?.finished&&['date','time','season'].some(k=>v[k]!==g[k]))return alert('已結算即時賽事若需更改日期、時間或賽季，請先備份並人工核對出勤');if(g)Object.assign(g,v);else D.games.push({...v,id:crypto.randomUUID()});save();render()}
 function backup(){if(!tmDeskEdit())return;if(!superAdmin)return alert('僅最高管理員可匯出備份');if(window.cloudMode&&!window.attendanceReadable?.())return alert('請等候出勤資料同步完成，再匯出完整備份');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='TAINAN_MEDIA_backup.json';a.click()}async function restore(el){if(!superAdmin)return alert('僅最高管理員可還原備份');if(window.cloudMode&&!window.attendanceWritable?.())return alert('請先完成出勤資料遷移，才能安全還原');try{let x=JSON.parse(await el.files[0].text());if(!['players','games','stats'].every(k=>Array.isArray(x[k])))throw Error();if(confirm('覆蓋目前資料？')){if(!Array.isArray(x.attendance))x.attendance=structuredClone(attendanceDays());D=x;save();render()}}catch{alert('備份格式錯誤')}}
-function rosterView(){return tmPositionGroups.map(k=>panel(k,`<div class="grid">${D.players.filter(p=>tmPositionGroup(p)===k).map(p=>`<button type="button" class="player" data-pid="${E(p.id)}" onclick="player(this.dataset.pid)">${photo(p)}<p><strong>${E(p.name)}</strong><br>${E(p.p1)} · ${E(p.hand)}打</p></button>`).join('')}</div>`)).join('')}
+let tmRosterText='';
+function tmRosterMatches(key,q){
+ const clean=q.normalize('NFKC').trim().toLowerCase();
+ if(!clean)return true;
+ const number=key.split(' ')[0];
+ return /^#\d+$/.test(clean)?number===clean.slice(1):key.includes(clean);
+}
+function tmFindPlayer(input){
+ tmRosterText=input.value;
+ let shown=0;
+ for(const group of document.querySelectorAll('#tmRosterList section')){
+  let n=0;
+  for(const card of group.querySelectorAll('[data-search]')){
+   card.hidden=!tmRosterMatches(card.dataset.search,tmRosterText);
+   if(!card.hidden)n++
+  }
+  group.hidden=!n;shown+=n;
+ }
+ $('tmRosterCount').textContent=shown?'顯示 '+shown+' / '+D.players.length+' 人':'找不到符合的球員';
+ $('tmClearRoster').hidden=!tmRosterText;
+}
+function rosterView(){
+ if(!tmRosterReceived&&location.protocol!=='file:')return panel('球員點將錄','<p id="tmSyncNote" role="status">'+(tmSlowSync?'名單尚未同步，請確認網路連線。 <button onclick="tmReload()">重新載入</button>':'正在同步球員名單…')+'</p>');
+ return `<section class="panel tmFindPlayer">
+ <h3>球員點將錄</h3>
+ <div><input id="tmPlayerQuery" type="search" value="${E(tmRosterText)}" placeholder="姓名、背號或守位" aria-label="搜尋球員姓名、背號或守位" oninput="tmFindPlayer(this)">
+ <button id="tmClearRoster" type="button" onclick="const input=$('tmPlayerQuery');input.value='';tmFindPlayer(input);input.focus()">清除</button></div>
+ <span id="tmRosterCount" role="status"></span><span class="muted">輸入 #17 可精確查找背號</span></section>
+ <div id="tmRosterList">${tmPositionGroups.map(k=>panel(k,`<div class="grid">${D.players.filter(p=>tmPositionGroup(p)===k).map(p=>{
+ const key=[p.no,p.name,k,p.p1,p.p2,p.p3].join(' ').normalize('NFKC').toLowerCase();
+ return `<button type="button" class="player" data-pid="${E(p.id)}" data-search="${E(key)}" onclick="player(this.dataset.pid)">
+ ${photo(p)}<p><strong>${E(p.name)}</strong><br>${E([p.p1,p.hand&&p.hand+'打'].filter(Boolean).join(' · '))}</p></button>`
+ }).join('')}</div>`)).join('')}</div>`
+}
 let storyPage=0;function driveLink(v){try{let u=new URL(v);return u.protocol==='https:'&&u.hostname==='drive.google.com'?u.href:''}catch{return ''}}let attendanceDate='2026-12-14';
 
 let liveId='',liveBusy=false;const liveDevice=(()=>{try{let k=sessionStorage.tmRecorder;if(!k)sessionStorage.tmRecorder=k=crypto.randomUUID();return k}catch{return crypto.randomUUID()}})();
@@ -2090,7 +2275,7 @@ function attendanceRow(day,p){return day?.rows.find(r=>r.pid===p.id||(!r.pid&&Nu
 function tmAttendCheck(p,key,caption,on){
  return `<label class="tmAttendCheck"><span>${caption}</span><input name="${key}" type="checkbox" aria-label="${E(p.name+' '+caption)}" ${on?'checked':''}></label>`
 }
-function attendanceView(){if(!admin)return panel('權限不足','請登入管理員帳號');if(window.cloudMode&&!window.attendanceWritable?.())return attendanceMigrationView();let dates=[...new Set(gs().map(g=>g.date))].sort();if(!dates.includes(attendanceDate))attendanceDate=dates[0]||'';let today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).format(new Date());let days=attendanceDays().filter(d=>dates.includes(d.id)&&d.id<=today&&d.rows.some(r=>r.present));let stats=D.players.map(p=>{let a=0,st=0,sub=0,up=0,u=0,opp=0;for(let d of days){let r=attendanceRow(d,p);if(!r.present)continue;a++;u+=+!!r.u;let games=Math.min(2,gs().filter(g=>g.date===d.id).length);opp+=games;for(let k of ['a','b'].slice(0,games)){st+=+!!r[k];sub+=+!!r[k+'s'];up+=+!!(r[k]||r[k+'s'])}}return {p,a,st,sub,up,u,opp}});let day=attendanceDays().find(d=>d.id===attendanceDate);let pos=['','待補','P','C','1B','2B','3B','SS','FH','LF','LCF','RCF','RF','CF','EP','10','11','12','13','14','15'];let select=(k,v)=>'<select name="'+k+'">'+[...new Set([...pos,v||''])].map(x=>'<option value="'+E(x)+'" '+(x===(v||'')?'selected':'')+'>'+E(x||'—')+'</option>').join('')+'</select>';let rows=D.players.map(p=>{let r=attendanceRow(day,p);let cells=['a','as','b','bs'].map(k=>admin?select(k,r[k]).replace('<select ','<select aria-label="'+E(p.name)+' '+({a:'A 先發',as:'A 替補',b:'B 先發',bs:'B 替補'})[k]+'" '):E(r[k]||'—'));return [E(p.no)+' '+E(p.name),admin?tmAttendCheck(p,'present','出席',r.present):r.present?'✓':'—',...cells,admin?tmAttendCheck(p,'u','裁判',r.u):r.u?'✓':'—']});return liveStatus()+'<details class="tmAttendanceSummary"><summary>出勤統計、匯出與管理</summary>'+panel('球員出勤與公平上場', '<p>僅統計選定賽季；同日出席計一次；額外打者及數字棒次均計入先發；未來日期不計入統計；上場率以出席日 A、B 場賽程數估算</p><div class="attendanceToolbar"><button onclick="exportAttendance()">匯出 CSV（Excel 可開啟）</button><label>清除／編輯日期<select aria-label="出勤日期" onchange="attendanceDate=this.value;render()">'+dates.map(d=>'<option '+(d===attendanceDate?'selected':'')+'>'+E(d)+'</option>').join('')+'</select></label>'+(superAdmin?'<button type="button" class="danger" onclick="clearAttendanceDay()" '+(liveBusy||livePending||!attendanceDate?'disabled':'')+'>清空 '+E(attendanceDate)+' 出勤</button>':'')+'</div><div style="overflow:auto">'+table(['球員','出席','先發','替補','上場','裁判','未上場','上場率'],stats.sort((a,b)=>(b.opp-b.up)-(a.opp-a.up)).map(x=>[E(x.p.no)+' '+E(x.p.name),x.a,x.st,x.sub,x.up,x.u,Math.max(0,x.opp-x.up),x.opp?(100*x.up/x.opp).toFixed(0)+'%':'—']))+'</div>')+'</details>'+panel('單日出勤紀錄','<label>日期<select onchange="attendanceDate=this.value;render()">'+dates.map(d=>'<option '+(d===attendanceDate?'selected':'')+'>'+E(d)+'</option>').join('')+'</select></label><p class="muted">'+(day?.rows.some(r=>r.present||r.a||r.as||r.b||r.bs||r.u)?'已有出勤資料':'尚無正式出勤紀錄，可待資料確認後補登')+'</p><p>'+gs().filter(g=>g.date===attendanceDate).sort((a,b)=>a.time.localeCompare(b.time)).map((g,i)=>String.fromCharCode(65+i)+' 場 '+E(g.opp)).join('　')+'</p><div class="tmAttendFind"><input type="search" aria-label="搜尋出勤球員" placeholder="搜尋背號或姓名" oninput="tmFindAttendance(this.value)" onkeydown="if(event.key===&quot;Enter&quot;)event.preventDefault()"><span id="tmAttendCount" role="status">共 '+rows.length+' 名</span></div><form id="attendanceForm" onsubmit="event.preventDefault();storeAttendance()"><div>'+tmEntryTable(['球員','出席','A先發','A替補','B先發','B替補','裁判'],rows)+'</div>'+(admin?'<div class="tmEditBar"><button '+(liveBusy||livePending||!attendanceDate?'disabled':'')+'>儲存當日紀錄</button></div>':'')+'</form>')}
+function attendanceView(){if(!admin)return panel('權限不足','請登入管理員帳號');if(window.cloudMode&&!window.attendanceWritable?.())return attendanceMigrationView();let dates=[...new Set(gs().map(g=>g.date))].sort();if(!dates.includes(attendanceDate))attendanceDate=dates[0]||'';let today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).format(new Date());let days=attendanceDays().filter(d=>dates.includes(d.id)&&d.id<=today&&d.rows.some(r=>r.present));let stats=D.players.map(p=>{let a=0,st=0,sub=0,up=0,u=0,opp=0;for(let d of days){let r=attendanceRow(d,p);if(!r.present)continue;a++;u+=+!!r.u;let games=Math.min(2,gs().filter(g=>g.date===d.id).length);opp+=games;for(let k of ['a','b'].slice(0,games)){st+=+!!r[k];sub+=+!!r[k+'s'];up+=+!!(r[k]||r[k+'s'])}}return {p,a,st,sub,up,u,opp}});let day=attendanceDays().find(d=>d.id===attendanceDate);let pos=['','待補','P','C','1B','2B','3B','SS','FH','LF','LCF','RCF','RF','CF','EP','10','11','12','13','14','15'];let select=(k,v)=>'<select name="'+k+'">'+[...new Set([...pos,v||''])].map(x=>'<option value="'+E(x)+'" '+(x===(v||'')?'selected':'')+'>'+E(x||'—')+'</option>').join('')+'</select>';let rows=D.players.map(p=>{let r=attendanceRow(day,p);let cells=['a','as','b','bs'].map(k=>admin?select(k,r[k]).replace('<select ','<select aria-label="'+E(p.name)+' '+({a:'A 先發',as:'A 替補',b:'B 先發',bs:'B 替補'})[k]+'" '):E(r[k]||'—'));return [E(p.no)+' '+E(p.name),admin?tmAttendCheck(p,'present','出席',r.present):r.present?'✓':'—',...cells,admin?tmAttendCheck(p,'u','裁判',r.u):r.u?'✓':'—']});return liveStatus()+'<details class="tmAttendanceSummary"><summary>出勤統計、匯出與管理</summary>'+panel('球員出勤與公平上場', '<p>僅統計選定賽季；同日出席計一次；額外打者及數字棒次均計入先發；未來日期不計入統計；上場率以出席日 A、B 場賽程數估算</p><div class="attendanceToolbar"><button onclick="exportAttendance()">匯出 CSV（Excel 可開啟）</button><label>清除／編輯日期<select aria-label="出勤日期" onchange="if(tmDiscardEdits()){attendanceDate=this.value;render()}else this.value=attendanceDate">'+dates.map(d=>'<option '+(d===attendanceDate?'selected':'')+'>'+E(d)+'</option>').join('')+'</select></label>'+(superAdmin?'<button type="button" class="danger" onclick="clearAttendanceDay()" '+(liveBusy||livePending||!attendanceDate?'disabled':'')+'>清空 '+E(attendanceDate)+' 出勤</button>':'')+'</div><div style="overflow:auto">'+table(['球員','出席','先發','替補','上場','裁判','未上場','上場率'],stats.sort((a,b)=>(b.opp-b.up)-(a.opp-a.up)).map(x=>[E(x.p.no)+' '+E(x.p.name),x.a,x.st,x.sub,x.up,x.u,Math.max(0,x.opp-x.up),x.opp?(100*x.up/x.opp).toFixed(0)+'%':'—']))+'</div>')+'</details>'+panel('單日出勤紀錄','<label>日期<select onchange="if(tmDiscardEdits()){attendanceDate=this.value;render()}else this.value=attendanceDate">'+dates.map(d=>'<option '+(d===attendanceDate?'selected':'')+'>'+E(d)+'</option>').join('')+'</select></label><p class="muted">'+(day?.rows.some(r=>r.present||r.a||r.as||r.b||r.bs||r.u)?'已有出勤資料':'尚無正式出勤紀錄，可待資料確認後補登')+'</p><p>'+gs().filter(g=>g.date===attendanceDate).sort((a,b)=>a.time.localeCompare(b.time)).map((g,i)=>String.fromCharCode(65+i)+' 場 '+E(g.opp)).join('　')+'</p><div class="tmAttendFind"><input type="search" aria-label="搜尋出勤球員" placeholder="搜尋背號或姓名" oninput="tmFindAttendance(this.value)" onkeydown="if(event.key===&quot;Enter&quot;)event.preventDefault()"><span id="tmAttendCount" role="status">共 '+rows.length+' 名</span></div><form id="attendanceForm" onsubmit="event.preventDefault();storeAttendance()"><div>'+tmEntryTable(['球員','出席','A先發','A替補','B先發','B替補','裁判'],rows)+'</div>'+(admin?'<div class="tmEditBar"><button '+(liveBusy||livePending||!attendanceDate?'disabled':'')+'>儲存當日紀錄</button></div>':'')+'</form>')}
 function tmFindAttendance(value){
  const q=value.trim().toLowerCase().replace(/^#/,'');
  const rows=document.querySelectorAll('#attendanceForm tbody tr');
@@ -2102,18 +2287,21 @@ function tmFindAttendance(value){
  $('tmAttendCount').textContent=q?'顯示 '+shown+' / '+rows.length+' 名':'共 '+rows.length+' 名'
 }
 function attendanceDayPatch(date,rows,label){if(window.cloudMode&&!window.attendanceWritable?.())return alert('請先完成出勤權限設定及遷移，再登錄出勤');let old=(D.attendance||[]).find(d=>d.id===date),next={id:date,rows};if((!old&&!rows.length&&!attendanceDays().some(d=>d.id===date))||liveSame(old,next)){alert('當日資料已是目前狀態');return}return liveCommit({attendance:old?[old]:[]},{attendance:[next]},label,date)}
-async function storeAttendance(){if(!liveCanWrite()||!attendanceDate)return;let trs=[...document.querySelectorAll('#attendanceForm tr')].slice(1);let rows=D.players.map((p,i)=>{let tr=trs[i],r={pid:p.id,no:Number(p.no),present:tr.querySelector('[name=present]').checked,u:tr.querySelector('[name=u]').checked};for(let k of ['a','as','b','bs'])r[k]=tr.querySelector('[name='+k+']').value;if(r.a||r.as||r.b||r.bs||r.u)r.present=true;return r});return attendanceDayPatch(attendanceDate,rows,'儲存單日出勤')}
+async function storeAttendance(){if(!tmEditorCurrent())return;if(!liveCanWrite()||!attendanceDate)return;let trs=[...document.querySelectorAll('#attendanceForm tr')].slice(1);let rows=D.players.map((p,i)=>{let tr=trs[i],r={pid:p.id,no:Number(p.no),present:tr.querySelector('[name=present]').checked,u:tr.querySelector('[name=u]').checked};for(let k of ['a','as','b','bs'])r[k]=tr.querySelector('[name='+k+']').value;if(r.a||r.as||r.b||r.bs||r.u)r.present=true;return r});return attendanceDayPatch(attendanceDate,rows,'儲存單日出勤')}
 function clearAttendanceDay(){if(!superAdmin||!liveCanWrite()||!attendanceDate)return;let date=attendanceDate;if(!confirm('確定清空 '+date+' 的出勤、先發、替補與裁判紀錄？只影響此日期，不會刪除賽程、正式比分或球員成績'))return;return attendanceDayPatch(date,[],'清空單日出勤')}
 function exportAttendance(){if(!admin)return;let lines=[['日期','背號','姓名','出席','A先發','A替補','B先發','B替補','裁判']];for(let d of attendanceDays().filter(d=>gs().some(g=>g.date===d.id)))for(let p of D.players){let r=attendanceRow(d,p);lines.push([d.id,p.no,p.name,+!!r.present,r.a||'',r.as||'',r.b||'',r.bs||'',+!!r.u])}let csv=lines.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));a.download='TAINAN_MEDIA_出勤.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 
 function storiesView(){let all=[...(D.stories||[])].sort((a,b)=>b.date.localeCompare(a.date));if(!all.length)return panel('比賽花絮','精彩瞬間即將登場！');storyPage=Math.min(storyPage,Math.ceil(all.length/5)-1);let list=all.slice(storyPage*5,storyPage*5+5);return list.map(x=>{let url=driveLink(x.driveUrl);return panel(E(x.title),`<p class="muted">${E(x.date)} ${x.photoTotal?'｜相簿 '+E(x.photoTotal)+' 張':''}</p><p style="white-space:pre-wrap">${E(x.body)}</p><div class="storyGallery">${(url?(x.photos||[]).slice(0,1):(x.photos||[])).map((u,i)=>url?`<a class="storyTile" href="${E(url)}" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" src="${E(tmSafeImage(u))}" alt="花絮封面"></a>`:`<button class="storyTile" onclick="showStoryPhoto('${x.id}',${i})"><img loading="lazy" decoding="async" src="${E(tmSafeImage(u))}" alt="花絮照片"></button>`).join('')}</div>${url?`<p><a href="${E(url)}" target="_blank" rel="noopener noreferrer">開啟 Google Drive 完整相簿／下載原始照片</a></p>`:''}`)}).join('')+`<button onclick="storyPage=Math.max(0,storyPage-1);render()">上一頁</button> ${storyPage+1}/${Math.ceil(all.length/5)} <button onclick="storyPage=Math.min(${Math.ceil(all.length/5)-1},storyPage+1);render()">下一頁</button>`}
 function showStoryPhoto(id,i){let x=D.stories.find(y=>y.id===id);if(!x?.photos?.length)return;i=(i+x.photos.length)%x.photos.length;let d=document.getElementById('storyLightbox');if(!d){d=document.createElement('dialog');d.id='storyLightbox';document.body.append(d)}d.innerHTML=`<button onclick="this.parentNode.close()">關閉 ✕</button><img style="display:block;width:auto;height:auto;max-width:94vw;max-height:82dvh;object-fit:contain;margin:10px auto" src="${E(tmSafeImage(x.photos[i]))}"><button onclick="showStoryPhoto('${id}',${i-1})">上一張</button> ${i+1}/${x.photos.length} <button onclick="showStoryPhoto('${id}',${i+1})">下一張</button>`;if(!d.open)d.showModal()}
-function storyEdit(id){let x=(D.stories||[]).find(x=>x.id===id)||{photos:[]};$('main').innerHTML=panel('花絮編輯',`<form class="tmForm" data-id="${E(id)}" onsubmit="event.preventDefault();storyStore(this,this.dataset.id)"><label>標題<input name="title" required value="${E(x.title)}"></label><label>日期<input name="date" type="date" required value="${E(x.date)}"></label><label>Google Drive 相簿連結<input name="driveUrl" type="url" value="${E(x.driveUrl)}" placeholder="https://drive.google.com/..." ></label><label>完整相簿張數<input name="photoTotal" type="number" min="0" value="${E(x.photoTotal)}"></label><p>內容</p><textarea name="body" style="width:100%;min-height:120px">${E(x.body)}</textarea><div class="grid">${(x.photos||[]).map((u,i)=>`<label><img loading="lazy" decoding="async" style="width:100%" src="${E(tmSafeImage(u))}"><input type="checkbox" name="removePhoto" value="${i}">移除此張</label>`).join('')}</div><p>上傳高畫質封面（有 Google Drive 相簿時只需一張；重新上傳會取代封面，原始照片請放在 Drive）</p><input name="photos" type="file" accept="image/*" multiple><label><input name="replace" type="checkbox">移除舊照片</label><button>儲存</button></form><button onclick="render()">返回</button>`)}
+function storyEdit(id){let x=(D.stories||[]).find(x=>x.id===id)||{photos:[]};$('main').innerHTML=panel('花絮編輯',`<form class="tmForm" data-kind="stories" data-id="${E(id)}" onsubmit="event.preventDefault();storyStore(this,this.dataset.id)"><label>標題<input name="title" required value="${E(x.title)}"></label><label>日期<input name="date" type="date" required value="${E(x.date)}"></label><label>Google Drive 相簿連結<input name="driveUrl" type="url" value="${E(x.driveUrl)}" placeholder="https://drive.google.com/..." ></label><label>完整相簿張數<input name="photoTotal" type="number" min="0" value="${E(x.photoTotal)}"></label><p>內容</p><textarea name="body" style="width:100%;min-height:120px">${E(x.body)}</textarea><div class="grid">${(x.photos||[]).map((u,i)=>`<label><img loading="lazy" decoding="async" style="width:100%" src="${E(tmSafeImage(u))}"><input type="checkbox" name="removePhoto" value="${i}">移除此張</label>`).join('')}</div><p>上傳高畫質封面（有 Google Drive 相簿時只需一張；重新上傳會取代封面，原始照片請放在 Drive）</p><input name="photos" type="file" accept="image/*" multiple><label><input name="replace" type="checkbox">移除舊照片</label><button>儲存</button></form><button onclick="if(tmDiscardEdits())render()">返回</button>`)}
 async function compressStoryPhoto(file,thumb=false){let im,release=()=>{};try{try{im=await createImageBitmap(file);release=()=>im.close()}catch{let url=URL.createObjectURL(file);release=()=>URL.revokeObjectURL(url);im=await new Promise((resolve,reject)=>{let img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(Error('無法讀取照片格式'));img.src=url})}let c=document.createElement('canvas'),w=im.width,h=im.height;for(let edge of (thumb?[640,480,320,240]:[2560,2240,1920,1600,1280,1024,800,640,480,320])){let r=Math.min(1,edge/Math.max(w,h));c.width=Math.max(1,Math.round(w*r));c.height=Math.max(1,Math.round(h*r));let ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);for(let q of [.95,.88,.8,.7,.6,.5]){for(let type of ['image/webp','image/jpeg']){let u=c.toDataURL(type,q);if(u.startsWith('data:'+type+';')&&u.length<=(thumb?67000:800000))return u}}}throw Error('照片無法壓縮至容量上限，請試用其他照片')}finally{release()}}
-async function storyStore(f,id){if(!tmDeskEdit())return;let x=(D.stories||[]).find(x=>x.id===id)||{id:crypto.randomUUID(),photos:[]};let removed=new Set(new FormData(f).getAll('removePhoto').map(Number));let photos=f.elements.replace.checked?[]:(x.photos||[]).filter((u,i)=>!removed.has(i));let driveUrl=driveLink(f.elements.driveUrl.value);if(f.elements.driveUrl.value&&!driveUrl)return alert("請輸入 Google Drive 分享連結");let files=[...f.photos.files];if(driveUrl&&files.length>1)return alert('有 Google Drive 相簿時請只選一張封面');if(driveUrl&&files.length)photos=[];if(photos.length+files.length>10)return alert('每篇最多十張照片');let button=f.querySelector('button');button.disabled=true;try{for(let file of files){photos.push(await compressStoryPhoto(file,false))}let next={...x,driveUrl,photoTotal:+f.elements.photoTotal.value||0,title:f.elements.title.value,date:f.date.value,body:f.body.value,photos};let data=structuredClone(D);data.stories=(data.stories||[]).filter(y=>y.id!==next.id).concat(next);if(window.cloudSave){await window.cloudSave(data);D=data}else{D=data;save()}render()}catch(e){alert('花絮儲存失敗：'+e.message)}finally{button.disabled=false}}
+async function storyStore(f,id){if(!tmEditorCurrent()||!tmDeskEdit())return;let x=(D.stories||[]).find(x=>x.id===id)||{id:crypto.randomUUID(),photos:[]};let removed=new Set(new FormData(f).getAll('removePhoto').map(Number));let photos=f.elements.replace.checked?[]:(x.photos||[]).filter((u,i)=>!removed.has(i));let driveUrl=driveLink(f.elements.driveUrl.value);if(f.elements.driveUrl.value&&!driveUrl)return alert("請輸入 Google Drive 分享連結");let files=[...f.photos.files];if(driveUrl&&files.length>1)return alert('有 Google Drive 相簿時請只選一張封面');if(driveUrl&&files.length)photos=[];if(photos.length+files.length>10)return alert('每篇最多十張照片');let button=f.querySelector('button');button.disabled=true;try{for(let file of files){photos.push(await compressStoryPhoto(file,false))}if(!f.isConnected||!tmEditorCurrent())return;let next={...x,driveUrl,photoTotal:+f.elements.photoTotal.value||0,title:f.elements.title.value,date:f.date.value,body:f.body.value,photos};let data=structuredClone(D);data.stories=(data.stories||[]).filter(y=>y.id!==next.id).concat(next);if(window.cloudSave){await window.cloudSave(data);D=data}else{D=data;save()}render()}catch(e){alert('花絮儲存失敗：'+e.message)}finally{button.disabled=false}}
 function storyDelete(id){if(superAdmin&&confirm('刪除花絮？')){D.stories=D.stories.filter(x=>x.id!==id);save();render()}}
 let tmRosterReceived=false;
-window.cloudReceive=(x)=>{tmRosterReceived=Array.isArray(x?.players);D=x||structuredClone(seed);D.stories||=[];if(page==='聯盟戰績'&&admin&&tmLgDraft&&$('tmLeagueEntry'))return;if(page!=='報名中心'||!document.activeElement?.closest?.('#main'))render()};window.cloudAdmin=(x,highest=false,name='',short='')=>{if(x!==admin||superAdmin!==highest||adminName!==name){tmDeskArea='home';tmDeskId=''}adminName=name;adminShort=short;admin=x;superAdmin=highest;if(admin&&page==='管理員'&&tmOpenFinanceAfterLogin){tmOpenFinanceAfterLogin=false;page='經費管理';window.tmAdminReady?.()}if(admin&&page==='管理員'&&tmOpenDuesAfterLogin){tmOpenDuesAfterLogin=false;page='球員繳費管理';window.tmAdminReady?.()}tmActivity();document.body.classList.toggle('superAdmin',superAdmin);if(!admin){tmLgReset();regTokens=[];regResponses=[];regDrafts={};regIdentity=null;regPlayerMode=false}if(!superAdmin){tmHistoryOpen.login=tmHistoryOpen.version=false;loginRows=[];loginAuditStatus='尚未載入';if(['登入與版本紀錄','資訊安全中心'].includes(page))page='管理員'}if(!admin){tmDraftIds=[];if(page==='智慧排陣')page='首頁';financeReset();duesReset();D.attendance=[];if(['出勤管理','使用手冊','經費管理','管理儀表板','球員繳費管理','年度經費報表'].includes(page))page='首頁'}render();if(page==='報名中心'&&window.regAPI)regLoad()};window.cloudSeed=()=>structuredClone(D);
+window.cloudReceive=(x)=>{const hold=tmHoldEditor(x);tmRosterReceived=Array.isArray(x?.players);D=x||structuredClone(seed);D.stories||=[];
+ if(hold||admin&&['經費管理','登入與版本紀錄','資訊安全中心','使用手冊'].includes(page))return;
+ if(admin&&page==='球員繳費管理')return tmSyncView();
+ if(page==='聯盟戰績'&&admin&&tmLgDraft&&$('tmLeagueEntry'))return;if(page!=='報名中心'||!document.activeElement?.closest?.('#main'))render()};window.cloudAdmin=(x,highest=false,name='',short='')=>{if(x!==admin||superAdmin!==highest||adminName!==name){tmDeskArea='home';tmDeskId=''}adminName=name;adminShort=short;admin=x;superAdmin=highest;if(admin&&page==='管理員'&&tmOpenFinanceAfterLogin){tmOpenFinanceAfterLogin=false;page='經費管理'}if(admin&&page==='管理員'&&tmOpenDuesAfterLogin){tmOpenDuesAfterLogin=false;page='球員繳費管理';window.tmAdminReady?.()}tmActivity();document.body.classList.toggle('superAdmin',superAdmin);if(!admin){tmLgReset();regTokens=[];regResponses=[];regDrafts={};regIdentity=null;regPlayerMode=false}if(!superAdmin){tmHistoryOpen.login=tmHistoryOpen.version=false;loginRows=[];loginAuditStatus='尚未載入';if(['登入與版本紀錄','資訊安全中心'].includes(page))page='管理員'}if(!admin){tmDraftIds=[];if(page==='智慧排陣')page='首頁';financeReset();duesReset();D.attendance=[];if(['出勤管理','使用手冊','經費管理','管理儀表板','球員繳費管理','年度經費報表'].includes(page))page='首頁'}render();if(page==='報名中心'&&window.regAPI)regLoad()};window.cloudSeed=()=>structuredClone(D);
 
 const teams=['聖晟','阿姆姆','媒體聯隊','世茂','效果'];
 const pitchFields=['PG','GS','W','L','SV','OUT','PH','PHR','PR','ER','PBB','PSO','PHBP','HLD','CG','SHO'];
@@ -2129,7 +2317,7 @@ let tmLgDraft=null,tmLgBusy=false,tmLgNotice='',tmLgFilter='',tmLgTab='排行';
 function tmLgReset(){
   tmLgDraft=null;tmLgNotice='';tmLgFilter='';tmLgTab='排行'
 }
-function tmLgSeason(s){tmDeskId='';tmRankReset();tmLgReset();season=s;render()}
+function tmLgSeason(s){if(!tmDiscardEdits()){const pick=document.querySelector('.seasonPicker select');if(pick)pick.value=season;return}tmDeskId='';tmRankReset();tmLgReset();season=s;if(page==='賽事中心')page='賽程';render()}
 function tmLgSlot(g){return Number(g.slot??1)}
 function tmLgKey(g){
   let pair=[g.a,g.b].sort().map(s=>encodeURIComponent(s)).join('_');
@@ -2483,10 +2671,66 @@ function tmStatEditor(pid,g){
  ${statInputs(s,p,total)}
  <div class="tmEditBar"><button type="submit">儲存成績</button><button type="button" onclick="if(tmDiscardEdits()){render();window.scrollTo(0,0)}">返回</button></div></form>`)
 }
-function tmDiscardEdits(){
- const form=document.querySelector('.tmStatForm');
- return !form||![...form.elements].some(x=>x.name&&x.value!==x.defaultValue)||confirm('成績尚未儲存，確定要放棄變更嗎？')
+// A roster, attendance or score snapshot must not close an unrelated editor.
+function tmEditor(){
+ return document.querySelector('#main .tmStatForm,#main .tmForm[data-kind],#main #addp,#main #attendanceForm');
 }
+function tmEditSlice(editor,x){
+ const {id,kind,gid,pid}=editor.dataset;
+ const player=id=>x.players?.find(p=>p.id===id);
+ const roster=()=>x.players?.map(p=>[p.id,p.name,p.no]);
+ const game=id=>x.games?.find(g=>g.id===id);
+ if(kind)return x[kind]?.find(r=>r.id===id);
+ if(editor.id==='addp')return [game(draftGame),x.stats?.filter(s=>s.gid===draftGame),roster()];
+ if(editor.id==='attendanceForm')return [roster(),x.attendance?.find(r=>r.id===attendanceDate),x.games?.filter(g=>g.date===attendanceDate&&g.season===season)];
+ const p=player(pid);
+ return [p&&[p.id,p.no,p.name,eligible(p)],game(gid),gid?x.stats?.find(s=>s.gid===gid&&s.pid===pid):x.totals?.find(s=>s.season===season&&s.pid===pid)];
+}
+function tmEditChanged(){
+ if($('tmEditorChanged'))return;
+ $('main').insertAdjacentHTML('afterbegin',`<div id="tmEditorChanged" role="alert" class="tmNotice tmWarn">
+ <strong>這筆資料在雲端有更新</strong>
+ <p>已保留你輸入的內容，暫停儲存以免覆蓋。請先抄下要保留的變更，再重新開啟編輯。</p>
+ <button type="button" onclick="if(tmDiscardEdits())render()">返回查看最新資料</button></div>`);
+}
+function tmHoldEditor(next){
+ const editor=tmEditor();
+ if(!admin||!editor||!next)return false;
+ if(editor.id==='attendanceForm'&&(!window.attendanceWritable?.()||!tmEditorDirty(editor)))return false;
+ if(!liveSame(tmEditSlice(editor,D),tmEditSlice(editor,next)))tmEditChanged();
+ return true;
+}
+function tmEditorCurrent(){
+ if(!$('tmEditorChanged'))return true;
+ tmFocusEditor('tmEditorChanged');alert('雲端資料已更新，請先核對後再編輯。');return false
+}
+function tmEditorDirty(editor=tmEditor()){
+ if(!editor)return false;
+ if(editor.id==='addp')return tmBatchStart!==JSON.stringify([draft,draftLines]);
+ return [...editor.elements].some(el=>{
+  if(el.tagName==='SELECT')return el.selectedIndex!==Math.max(0,[...el.options].findIndex(o=>o.defaultSelected));
+  if(el.type==='checkbox'||el.type==='radio')return el.checked!==el.defaultChecked;
+  return el.name&&el.value!==el.defaultValue
+ });
+}
+function tmDiscardEdits(){
+ return !tmEditorDirty()||confirm('尚有未儲存的變更，確定放棄這次輸入嗎？')
+}
+function tmDuesDirty(){
+ return !!tmFeeDraft||!!duesDraft&&['expected','paid','note'].some(k=>String(duesDraft[k])!==String(duesDraft.original[k]))
+}
+function tmLeaveDues(){
+ if(duesBusy){alert('正在儲存繳費，請等候完成。');return false}
+ if(tmDuesDirty()&&!confirm('尚有未儲存的繳費資料，確定放棄這次輸入嗎？'))return false;
+ duesDraft=tmFeeDraft=null;tmFeeNotice='';return true
+}
+window.addEventListener('beforeunload',e=>{
+ if(!admin)return;
+ if(tmEditorDirty()||page==='經費管理'&&(financeDraftDirty()||receiptDisabled()||receiptQueue.length)||
+   page==='球員繳費管理'&&(duesBusy||tmDuesDirty())){
+  e.preventDefault();e.returnValue=true
+ }
+});
 function statForm(gid,pid){
  const g=D.games.find(x=>x.id===gid);
  if(!admin||!manualGameAllowed(g))return;
@@ -2504,8 +2748,8 @@ function tmStatProblem(v){
   if((v.W||0)+(v.L||0)>(v.PG||0))return '請核對勝投、敗投與登板次數';
   return '請核對登板、先發、完投及完封次數，單場最多各 1 次'
 }
-function storeStat(f,gid,pid){if(!tmDeskEdit())return;if(!admin||!manualGameAllowed(D.games.find(g=>g.id===gid)))return;let v=Object.fromEntries([...new FormData(f)].map(([k,v])=>[k,+v]));if(v.PG>1)return alert('單場登板 PG 最多為 1，請將登板改為 1');if(!validStat(v,false))return alert(tmStatProblem(v));D.stats=D.stats.filter(x=>x.gid!==gid||x.pid!==pid).concat({...D.stats.find(x=>x.gid===gid&&x.pid===pid),gid,pid,...v,source:'manual'});save();statForm(gid,pid)}
-function totalStore(f,pid){if(!tmDeskEdit())return;if(!admin)return;let v=Object.fromEntries([...new FormData(f)].map(([k,v])=>[k,+v]));if(!validStat(v,true))return alert('請檢查數據');let old=(D.totals||[]).find(x=>x.pid===pid&&x.season===season);D.totals=(D.totals||[]).filter(x=>x.pid!==pid||x.season!==season).concat({id:old?.id||crypto.randomUUID(),pid,season,...old,...v});save();render()}
+function storeStat(f,gid,pid){if(!tmEditorCurrent())return;if(!tmDeskEdit())return;if(!admin||!manualGameAllowed(D.games.find(g=>g.id===gid)))return;let v=Object.fromEntries([...new FormData(f)].map(([k,v])=>[k,+v]));if(v.PG>1)return alert('單場登板 PG 最多為 1，請將登板改為 1');if(!validStat(v,false))return alert(tmStatProblem(v));D.stats=D.stats.filter(x=>x.gid!==gid||x.pid!==pid).concat({...D.stats.find(x=>x.gid===gid&&x.pid===pid),gid,pid,...v,source:'manual'});save();statForm(gid,pid)}
+function totalStore(f,pid){if(!tmEditorCurrent())return;if(!tmDeskEdit())return;if(!admin)return;let v=Object.fromEntries([...new FormData(f)].map(([k,v])=>[k,+v]));if(!validStat(v,true))return alert('請檢查數據');let old=(D.totals||[]).find(x=>x.pid===pid&&x.season===season);D.totals=(D.totals||[]).filter(x=>x.pid!==pid||x.season!==season).concat({id:old?.id||crypto.randomUUID(),pid,season,...old,...v});save();render()}
 
 const positions=['P','C','1B','2B','3B','SS','FH','LF','LCF','CF','RCF','RF','DH','EP','替補'];
 const outcomes={'一安':['AB','H'],'二安':['AB','H','2B'],'三安':['AB','H','3B'],'全壘打':['AB','H','HR'],'四壞':['BB'],'觸身':['HBP'],'三振':['AB','SO'],'滾地':['AB'],'飛球':['AB'],'失誤上壘':['AB'],'野選':['AB'],'雙殺':['AB'],'犧飛':['SF'],'犧觸':['SH']};
@@ -2572,6 +2816,7 @@ function tmPositionSelect(r,i){
  starters.map((s,j)=>choice('sub:'+s.pid,'替補 · 第 '+(j+1)+' 棒',assigned&&s.pid===r.subFor)).join('')+'</select>'
 }
 function tmSetPosition(i,value){
+ if(!tmEditorCurrent())return;
  const r=draft[i],wasSub=r.pos==='替補';
  delete r.subFor;
  if(value.startsWith('sub:')){r.pos='替補';r.subFor=value.slice(4)}
@@ -2588,11 +2833,16 @@ function tmBattingRows(a){
  for(const r of subs.filter(x=>!s.some(y=>y.pid===x.subFor)))result.push(['替補',r]);
  return result
 }
-let draft=[],draftGame='';
-function batchEdit(id){if(!admin)return;let g=D.games.find(x=>x.id===id);if(!g||!manualGameAllowed(g))return;draftGame=id;const s=g.inningScores;const empty=k=>Array.from({length:7},(_,j)=>String(s?.[k]?.[j]??''));draftLines={us:empty('us'),them:empty('them'),firstBat:s?.firstBat??null};draft=(g.lineup||[]).map(x=>({...x,pa:[...(x.pa||[])]}));for(let st of D.stats.filter(x=>x.gid===id))if(!draft.some(x=>x.pid===st.pid))draft.push({pid:st.pid,pos:'替補',pa:[]});batchDraw()}
-function batchDraw(){let g=D.games.find(x=>x.id===draftGame);let rows=draft.map((r,i)=>{let p=D.players.find(x=>x.id===r.pid),st=D.stats.find(x=>x.gid===g.id&&x.pid===r.pid)||{};return [i+1,E(p?.no)+' '+E(p?.name),tmPositionSelect(r,i),...Array.from({length:7},(_,j)=>'<input style="width:115px" aria-label="第'+(i+1)+'位球員 第'+(j+1)+'局" placeholder="一安,飛球" value="'+E(r.pa[j]||'')+'" oninput="draft['+i+'].pa['+j+']=this.value">'),...['RBI','R','PO','A','ERR'].map(k=>'<input type="number" min="0" inputmode="numeric" aria-label="第'+(i+1)+'位球員 '+k+'" id="b'+i+k+'" value="'+E(r[k]??st[k]??(['RBI','R'].includes(k)?0:''))+'" oninput="draft['+i+'][\''+k+'\']=this.value.length?Number(this.value):null">'),'<button type="button" onclick="draft.splice('+i+',1);batchDraw()">移除</button>']});$('main').innerHTML=panel('出賽名單／戰況表 '+E(g.date)+' '+E(g.time)+' vs '+E(g.opp),tmLineEntry(g)+'<h3>打席與出賽名單</h3><p>依打序加入先發。守位不詳時選「先發守位待補」，再加入替補並指定接替的棒次。每局可輸入多個打席，以逗號分隔；可用：'+Object.keys(outcomes).join('、')+'。打點、得分、守備另填。未填打席的既有成績會保留</p><select id="addp">'+D.players.filter(p=>!draft.some(r=>r.pid===p.id)).map(p=>'<option value="'+E(p.id)+'">'+E(p.no)+' '+E(p.name)+'</option>').join('')+'</select><button onclick="batchAdd()">加入球員</button><div class="batch">'+tmEntryTable(['序號','球員','守位或替補棒次','1 局','2 局','3 局','4 局','5 局','6 局','7 局','打點','得分','刺殺','助殺','失誤','操作'],rows)+'</div><button onclick="batchSave(false)">儲存出賽名單</button> <button onclick="batchSave(true)">整批儲存成績</button> <button onclick="render()">返回</button>')}
-function batchAdd(){let pid=$('addp').value;if(pid){draft.push({pid,pos:'替補',pa:[]});batchDraw()}}
-function batchSave(scores){if(!liveCanWrite())return;let g=D.games.find(x=>x.id===draftGame),next=[];if(!g||!manualGameAllowed(g))return;if(new Set(draft.map(r=>r.pid)).size!==draft.length)return alert('出賽名單有重複球員');let card=structuredClone(g);if(scores&&!g.live){let lines;try{lines=tmReadInnings(draftLines,g)}catch(e){return alert(e.message)}if(lines){card.inningScores=lines;for(const k of ['us','them'])card[k]=tmLineSum(lines[k])}else if(g.inningScores){if(!confirm('確定清除本場的逐局比分？正式總分會保留。'))return;delete card.inningScores}}for(let r of draft){if(r.subFor&&!draft.some(x=>x.pid===r.subFor&&x.pos!=='替補'))return alert('先發已變更，請重新選擇接替棒次');let old=D.stats.find(x=>x.gid===g.id&&x.pid===r.pid)||{},st={...old,gid:g.id,pid:r.pid};let pa=r.pa.flatMap(x=>(x||'').split(/[,，、]/).map(y=>y.trim()).filter(Boolean));if(pa.some(x=>!Object.hasOwn(outcomes,x)))return alert('未知打席結果：'+pa.find(x=>!Object.hasOwn(outcomes,x)));if(pa.length){for(let k of ['AB','H','2B','3B','HR','BB','HBP','SO','SF','SH'])st[k]=0;for(let x of pa)for(let k of outcomes[x])st[k]++}for(let k of ['RBI','R','PO','A','ERR']){let v=r[k]??old[k]??(['RBI','R'].includes(k)?0:null);if(v==null)continue;if(!Number.isInteger(v)||v<0)return alert('請檢查數字');st[k]=v}if(pa.length||Object.keys(old).length||r.pos!=='替補')next.push(st)}card.lineup=draft.map(r=>({...r,pa:Array.from({length:7},(_,i)=>r.pa[i]??'')}));const ids=new Set(next.map(x=>x.pid)),before={games:[g]},after={games:[card]};if(scores){before.stats=D.stats.filter(x=>x.gid===g.id&&ids.has(x.pid));after.stats=next}if(!livePatchRows(before,after).length){render();return}return liveCommit(before,after,scores?'整批儲存成績':'儲存出賽名單',g.id)}
+let draft=[],draftGame='',tmBatchStart='';
+function batchEdit(id){if(!admin)return;let g=D.games.find(x=>x.id===id);if(!g||!manualGameAllowed(g))return;draftGame=id;const s=g.inningScores;const empty=k=>Array.from({length:7},(_,j)=>String(s?.[k]?.[j]??''));draftLines={us:empty('us'),them:empty('them'),firstBat:s?.firstBat??null};draft=(g.lineup||[]).map(x=>({...x,pa:[...(x.pa||[])]}));for(let st of D.stats.filter(x=>x.gid===id))if(!draft.some(x=>x.pid===st.pid))draft.push({pid:st.pid,pos:'替補',pa:[]});tmBatchStart=JSON.stringify([draft,draftLines]);batchDraw()}
+function batchDraw(){if(!tmEditorCurrent())return;let g=D.games.find(x=>x.id===draftGame);let rows=draft.map((r,i)=>{let p=D.players.find(x=>x.id===r.pid),st=D.stats.find(x=>x.gid===g.id&&x.pid===r.pid)||{};return [i+1,E(p?.no)+' '+E(p?.name),tmPositionSelect(r,i),...Array.from({length:7},(_,j)=>'<input style="width:115px" aria-label="第'+(i+1)+'位球員 第'+(j+1)+'局" placeholder="一安,飛球" value="'+E(r.pa[j]||'')+'" oninput="draft['+i+'].pa['+j+']=this.value">'),...['RBI','R','PO','A','ERR'].map(k=>'<input type="number" min="0" inputmode="numeric" aria-label="第'+(i+1)+'位球員 '+k+'" id="b'+i+k+'" value="'+E(r[k]??st[k]??(['RBI','R'].includes(k)?0:''))+'" oninput="draft['+i+'][\''+k+'\']=this.value.length?Number(this.value):null">'),'<button type="button" onclick="if(!tmEditorCurrent())return;draft.splice('+i+',1);batchDraw()">移除</button>']});$('main').innerHTML=panel('出賽名單／戰況表 '+E(g.date)+' '+E(g.time)+' vs '+E(g.opp),tmLineEntry(g)+'<h3>打席與出賽名單</h3><p>依打序加入先發。守位不詳時選「先發守位待補」，再加入替補並指定接替的棒次。每局可輸入多個打席，以逗號分隔；可用：'+Object.keys(outcomes).join('、')+'。打點、得分、守備另填。未填打席的既有成績會保留</p><select id="addp">'+D.players.filter(p=>!draft.some(r=>r.pid===p.id)).map(p=>'<option value="'+E(p.id)+'">'+E(p.no)+' '+E(p.name)+'</option>').join('')+'</select><button onclick="batchAdd()">加入球員</button><div class="batch">'+tmEntryTable(['序號','球員','守位或替補棒次','1 局','2 局','3 局','4 局','5 局','6 局','7 局','打點','得分','刺殺','助殺','失誤','操作'],rows)+'</div><button onclick="batchSave(false)">儲存出賽名單</button> <button onclick="batchSave(true)">整批儲存成績</button> <button onclick="if(tmDiscardEdits())render()">返回</button>')}
+function batchAdd(){if(!tmEditorCurrent())return;let pid=$('addp').value;if(pid){draft.push({pid,pos:'替補',pa:[]});batchDraw()}}
+function batchSave(scores){if(!tmEditorCurrent())return;if(!liveCanWrite())return;let g=D.games.find(x=>x.id===draftGame),next=[];if(!g||!manualGameAllowed(g))return;if(new Set(draft.map(r=>r.pid)).size!==draft.length)return alert('出賽名單有重複球員');let card=structuredClone(g);if(scores&&!g.live){let lines;try{lines=tmReadInnings(draftLines,{opp:g.opp})}catch(e){return alert(e.message)}
+ if(lines){
+  const us=tmLineSum(lines.us),them=tmLineSum(lines.them);
+  if(g.us!=null&&g.them!=null&&(us!==g.us||them!==g.them)&&!confirm(`逐局合計為 ${us} 比 ${them}，與原比分 ${g.us} 比 ${g.them} 不同。確定依逐局紀錄一併更正正式比分嗎？`))return;
+  card.inningScores=lines;card.us=us;card.them=them;
+ }else if(g.inningScores){if(!confirm('確定清除本場的逐局比分？正式總分會保留。'))return;delete card.inningScores}}for(let r of draft){if(r.subFor&&!draft.some(x=>x.pid===r.subFor&&x.pos!=='替補'))return alert('先發已變更，請重新選擇接替棒次');let old=D.stats.find(x=>x.gid===g.id&&x.pid===r.pid)||{},st={...old,gid:g.id,pid:r.pid};let pa=r.pa.flatMap(x=>(x||'').split(/[,，、]/).map(y=>y.trim()).filter(Boolean));if(pa.some(x=>!Object.hasOwn(outcomes,x)))return alert('未知打席結果：'+pa.find(x=>!Object.hasOwn(outcomes,x)));if(pa.length){for(let k of ['AB','H','2B','3B','HR','BB','HBP','SO','SF','SH'])st[k]=0;for(let x of pa)for(let k of outcomes[x])st[k]++}for(let k of ['RBI','R','PO','A','ERR']){let v=r[k]??old[k]??(['RBI','R'].includes(k)?0:null);if(v==null)continue;if(!Number.isInteger(v)||v<0)return alert('請檢查數字');st[k]=v}if(pa.length||Object.keys(old).length||r.pos!=='替補'||['RBI','R','PO','A','ERR'].some(k=>st[k]>0))next.push(st)}card.lineup=draft.map(r=>({...r,pa:Array.from({length:7},(_,i)=>r.pa[i]??'')}));const ids=new Set(next.map(x=>x.pid)),before={games:[g]},after={games:[card]};if(scores){before.stats=D.stats.filter(x=>x.gid===g.id&&ids.has(x.pid));after.stats=next}if(!livePatchRows(before,after).length){render();return}return liveCommit(before,after,scores?'整批儲存成績':'儲存出賽名單',g.id)}
 const gameV3=game;game=function(id){let g=D.games.find(x=>x.id===id);if(!g)return;gameV3(id);$('main').firstElementChild?.insertAdjacentHTML('afterend',reportPanel(g)+replayPanel(g)+lineupButton(g));if(g.lineup?.length)$('main').insertAdjacentHTML('beforeend',panel('戰況表',table(['打序','球員','守位','1','2','3','4','5','6','7'],g.lineup.map((r,i)=>[i+1,E(D.players.find(p=>p.id===r.pid)?.name),E(r.pos),...Array.from({length:7},(_,j)=>E(r.pa?.[j]))]))))}
 
 let tmGameId='',tmGameTab='比分';
@@ -2810,7 +3060,7 @@ function manualView(){
  '花絮管理：輸入日期、標題、內容及照片；使用 Google Drive 完整相簿時上傳一張封面並填入可供球員開啟的分享連結'
  ]],
  ['管理儀表板與年度對帳',['在球員繳費管理選擇年度後按「批次新增」。勾選未設定的球員，輸入每人的應繳與已繳金額，核對預覽再按確認。已登錄的球員請使用個別編輯。批次新增不會登錄經費收入。','登入後由管理員儀表板查看近期賽程、待補登項目及經費結餘','最高管理員先複製 V6.5.0 完整 Rules 發布，再遷移舊出勤資料；不同內容的資料不會自動覆蓋','年度球員繳費以累計應繳、已繳管理，與正式收支帳本分開，實收仍須另行入帳；年度經費報表可匯出 CSV']],
- ['經費管理',['在管理中心開啟經費管理。附件服務未連接時仍可記帳。','選擇收入或支出，填寫日期、項目、金額及備註，儲存後自動計算收入、支出及收支淨額；可依月份篩選及匯出 CSV','所有管理員可登錄與編輯，僅最高管理員可刪除；經費獨立存放，不包含於球隊資料 JSON 備份，請定期匯出 CSV','最高管理員可在「Google Drive 憑證設定」連接上傳服務。新增或編輯收支時可拍照或選多個檔案（JPG、PNG、PDF，每份 5 MB 以內），也可從收支明細補傳。若已儲存收支但檔案未傳完，請在原面板重試。原始檔依年度、收支及月份存入指定 Drive 資料夾，解除連結只會移除網站索引。']],
+ ['經費管理',['在管理中心開啟經費管理。看到「已儲存並同步」後，可按「查看這筆明細」核對日期、金額和已連結的附件。只選擇檔案不會送出，請按「新增紀錄並上傳」。若雲端尚未同步，金額會顯示破折號。','選擇收入或支出，填寫日期、項目、金額及備註，儲存後自動計算收入、支出及收支淨額；可依月份篩選及匯出 CSV','所有管理員可登錄與編輯，僅最高管理員可刪除；經費獨立存放，不包含於球隊資料 JSON 備份，請定期匯出 CSV','最高管理員可在「Google Drive 憑證設定」連接上傳服務。新增或編輯收支時可拍照或選多個檔案（JPG、PNG、PDF，每份 5 MB 以內），也可從收支明細補傳。若已儲存收支但檔案未傳完，請在原面板重試。原始檔依年度、收支及月份存入指定 Drive 資料夾，解除連結只會移除網站索引。']],
  ['手機 App、同步與備份',[
  'iPhone 使用 Safari 的分享選單加入主畫面；Android 使用 Chrome 選單安裝 App 或加入主畫面',
  '若手機與電腦版本不同，按網站下方「檢查新版／重新載入」，確認頁尾版本號；必要時關閉 App 後重新開啟',
@@ -2819,7 +3069,7 @@ function manualView(){
  '最高管理員可在「系統管理」查看登入、操作與版本紀錄。登入與版本各顯示最近 5 筆，按「查看更多」可展開。進入「備份與維護」可匯出 JSON。清空成績或還原資料前請先備份，並確認賽季與場次。'
  ]]
  ];
- return '<button onclick="go(\'管理員\')">返回管理員後台</button>'+panel('管理員使用手冊 · V6.5.0','<p class="muted">賽前準備 → 即時記錄 → 賽後結算 → 資料維護</p><div class="manual-index">'+sections.map(([title,steps],i)=>'<button type="button" onclick="manualJump('+i+')">'+E(title)+'</button>').join('')+'</div>')+sections.map(([title,steps],i)=>'<section id="manual-'+i+'" class="panel manual-section"><h3>'+E(title)+'</h3><ol>'+steps.map(step=>'<li>'+E(step)+'</li>').join('')+'</ol></section>').join('')+'<button onclick="go(\'管理員\')">返回管理員後台</button>';
+ return '<button onclick="go(\'管理員\')">返回管理員後台</button>'+panel('管理員使用手冊 · V6.5.1','<p class="muted">賽前準備 → 即時記錄 → 賽後結算 → 資料維護</p><div class="manual-index">'+sections.map(([title,steps],i)=>'<button type="button" onclick="manualJump('+i+')">'+E(title)+'</button>').join('')+'</div>')+sections.map(([title,steps],i)=>'<section id="manual-'+i+'" class="panel manual-section"><h3>'+E(title)+'</h3><ol>'+steps.map(step=>'<li>'+E(step)+'</li>').join('')+'</ol></section>').join('')+'<button onclick="go(\'管理員\')">返回管理員後台</button>';
 }
 function manualJump(i){if(!admin)return;document.getElementById('manual-'+i)?.scrollIntoView({behavior:'smooth',block:'start'})}
 
@@ -3023,9 +3273,11 @@ window.tmPublicMedia=()=>{
   if(tmFull)return;
   tmPhotoObserver?.disconnect();
   if(!publicState||tmLoadingAll)return;
-  if(page==='比賽花絮'||(page==='賽事中心'&&tmGameTab==='花絮')){
+  const wantsStories=page==='比賽花絮'||(page==='賽事中心'&&tmGameTab==='花絮');
+  if(!wantsStories&&stopPhotos){stopPhotos();stopPhotos=null;tmStoryParts=[]}
+  if(wantsStories){
     if(!stopPhotos)stopPhotos=onSnapshot(query(col,where('kind','==','storyPhoto')),s=>{
-      if(tmFull)return;
+      if(tmFull||!stopPhotos)return;
       tmStoryParts=s.docs.map(d=>d.data().value);
       tmDisplayCore();
     },tmWatchAll);
